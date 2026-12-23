@@ -1,15 +1,14 @@
 {
-  "enabledPlugins": {
-    "pyright-lsp@claude-plugins-official": true
-  },
-  "theme": "dark",
   "model": "claude-opus-5-5",
   "hooks": {
     "Notification": [
       {
         "matcher": "",
         "hooks": [
-          { "type": "command", "command": "paplay /usr/share/sounds/freedesktop/stereo/message.oga" }
+          {
+            "type": "command",
+            "command": "paplay /usr/share/sounds/freedesktop/stereo/message.oga"
+          }
         ]
       }
     ],
@@ -17,9 +16,17 @@
       {
         "matcher": "AskUserQuestion|ExitPlanMode",
         "hooks": [
-          { "type": "command", "command": "paplay /usr/share/sounds/freedesktop/stereo/message.oga &" }
+          {
+            "type": "command",
+            "command": "paplay /usr/share/sounds/freedesktop/stereo/message.oga &"
+          }
         ]
       }
     ]
-  }
+  },
+  "enabledPlugins": {
+    "pyright-lsp@claude-plugins-official": true
+  },
+  "theme": "dark",
+  "skipWorkflowUsageWarning": true
 }
