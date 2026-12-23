@@ -1,13 +1,13 @@
 ---
 name: commit
-description: Commit all uncommitted changes in the dotfiles repo, routing cross-platform changes to main and OS-specific changes to the current OS branch (arch or mac), then rebase every other branch onto main. Use when the user asks to commit their changes in ~/dotfiles, or invokes /commit there.
+description: Commit all uncommitted changes in the dotfiles repo, routing cross-platform changes to main and OS-specific changes to the current OS branch (arch or mac), then rebase every other branch onto main and push everything to origin. Use when the user asks to commit their changes in ~/dotfiles, or invokes /commit there.
 ---
 
 # Commit dotfiles changes across main and OS branches
 
 This repo keeps shared config on `main` and OS-specific config on long-lived branches (`arch`, `mac`, plus older ones like `ubuntu`, `windows`, `dcc`) that sit on top of `main`. This skill builds on the user's global commit skill at `claude/skills/commit/SKILL.md` in this repo (also `~/.claude/skills/commit/SKILL.md`). Read that first. Everything in it still applies: group by purpose, split files by hunk, write informative messages, never change file contents, get approval before committing, and verify at the end. This file adds where each commit goes and what happens to the other branches.
 
-**Never push.** Every step here is local. The user pushes on their own.
+**Push automatically.** Once the user approves the plan, commit, cherry-pick, rebase, and push without asking again. This overrides the global skill's "don't push unless asked". The plan approval covers the force-pushes of rebased branches too.
 
 ## 1. Preflight
 
@@ -42,9 +42,10 @@ Show the global skill's plan (full messages, files, hunks, files left out), spli
 1. **Commits for `main`**, in order.
 2. **Commits for `<os-branch>`**, in order.
 3. **Rebases onto the new `main`:** the OS branch first, then each other branch with its ahead/behind counts. Warn about branches far behind `main` (like `ubuntu` or `windows`), because they will probably hit conflicts.
-4. **Starting shas** for recovery.
+4. **Pushes:** `main` (fast-forward) and a `--force-with-lease` push for the OS branch and every other branch that rebases cleanly.
+5. **Starting shas** for recovery.
 
-Stop and wait for approval. Don't stage, commit, cherry-pick, or rebase anything before the user approves.
+Stop and wait for approval. Don't stage, commit, cherry-pick, rebase, or push anything before the user approves. After approval, run every step through the push without stopping again, unless something below says to stop.
 
 ## 4. Execute
 
@@ -82,17 +83,31 @@ git worktree remove <tmp>/<b>
 - If the local `<b>` is strictly behind `origin/<b>`, fast-forward it first (`git branch -f <b> origin/<b>`). If they have diverged, skip that branch and report it.
 - On conflict, run `git -C <tmp>/<b> rebase --abort`, remove the worktree, note that the branch failed, and **continue with the remaining branches**. Don't try to resolve the conflict.
 
+**e. Push.** Push only after the verify checks in step 5 pass (each rebased branch has `main` as an ancestor, no stray worktrees):
+
+```bash
+git push origin main
+git push --force-with-lease origin <os-branch> <b1> <b2> ...   # only branches that rebased cleanly
+```
+
+- Never force-push `main`. If the plain push of `main` is rejected (someone pushed in the meantime), stop and report instead of forcing it.
+- Don't push branches that were skipped or whose rebase failed. Their remote stays as it was.
+- If a `--force-with-lease` push is rejected, the remote moved since the fetch. Don't retry with `--force`. Report that branch and keep pushing the others.
+
 ## 5. Verify and report
+
+Run these before the push in step 4e, then once more after it:
 
 ```bash
 git status --short                                     # only the files deliberately left out
 git log --oneline --graph main <os-branch> <targets…> -n 40
 git merge-base --is-ancestor main <b> && echo ok       # for each rebased branch
 git worktree list                                      # no temporary worktrees left behind
+git status -sb                                         # after pushing: OS branch matches origin
 ```
 
 Report:
 - the commits added to `main` and to the OS branch
 - which branches were rebased, and which were skipped or failed and why (with the conflicting files)
 - the starting shas, for recovery
-- that rebased branches now differ from `origin`, and the commands the user would run to publish them, **without running them**: `git push origin main` and `git push --force-with-lease origin <b>` for each rebased branch
+- which branches were pushed, and any push that was rejected or skipped and why
