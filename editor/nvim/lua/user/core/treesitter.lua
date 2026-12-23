@@ -8,19 +8,13 @@ local parsers = {
   "java",
   "lua",
   "bash",
-  "systemverilog", -- `verilog` on the old master branch
   "html",
   "css",
   "markdown_inline",
   "markdown",
-  "javascript",
   "jsdoc",
-  "typescript",
   "json",
   "yaml",
-  "latex",
-  "asm",
-  "nasm",
 }
 
 -- Start treesitter highlighting in a buffer if a parser for its filetype is installed.

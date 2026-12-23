@@ -12,7 +12,7 @@ return { "Vigemus/iron.nvim",                              -- interactive REPL
             command = {"bash", "-c", "'conda init && conda activate $CONDA_DEFAULT_ENV'" }
           },
           python = {
-            command = { "ipython", "--no-confirm-exit", "--no-autoindent", "--matplotlib" }, -- must be python or envs don't work
+            command = { "python", "--no-confirm-exit", "--no-autoindent", "--matplotlib" }, -- must be python or envs don't work
             -- Send a complete Python block while preserving its source indentation.
             format = require("iron.fts.common").bracketed_paste_python,
           },
