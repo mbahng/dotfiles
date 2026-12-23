@@ -6,6 +6,14 @@ All of my configuration files, along with a guide on how to set them up, what pr
 Some useful symlinks. 
 ```
 ln -s ~/dotfiles/conda/condarc ~/.condarc
+
+# coding agents (harness-agnostic config in agents/)
+mkdir -p ~/.claude ~/.codex ~/.agents
+ln -sfn ~/dotfiles/agents/AGENTS.md ~/.claude/CLAUDE.md
+ln -sfn ~/dotfiles/agents/claude/settings.json ~/.claude/settings.json
+ln -sfn ~/dotfiles/agents/skills ~/.claude/skills
+ln -sfn ~/dotfiles/agents/AGENTS.md ~/.codex/AGENTS.md
+ln -sfn ~/dotfiles/agents/skills ~/.agents/skills
 ```
 
 ## Debugging Neovim Startup

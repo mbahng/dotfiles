@@ -4,5 +4,5 @@ custom_scripts/
 lazygit/state.yml
 opencode/*
 opencode
-claude/skills/synced/
+agents/skills/synced/
 agentskills/
