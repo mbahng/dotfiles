@@ -118,7 +118,7 @@ return { "nvim-neo-tree/neo-tree.nvim",                    -- file explorer
             "*.aux",
             "*.fdb_latexmk",
             "*.fls",
-            "*.log",
+            "paper.log",
             "*.synctex.gz",
             "*.synctex.toc",
             "*.toc",

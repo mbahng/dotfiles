@@ -21,8 +21,8 @@ return {
       vim.lsp.config("pyright", require("user.langtools.lsp.pyright"))
       vim.lsp.enable("pyright")
 
-      vim.lsp.config("clangd", require("user.langtools.lsp.clangd"))
-      vim.lsp.enable("clangd")
+      -- vim.lsp.config("clangd", require("user.langtools.lsp.clangd"))
+      -- vim.lsp.enable("clangd")
 
       vim.lsp.config("bash", require("user.langtools.lsp.bash"))
       vim.lsp.enable("bash")
