@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Commit all uncommitted changes in the dotfiles repo, routing cross-platform changes to main and OS-specific changes to the current OS branch (arch or mac), then rebase every other branch onto main and push everything to origin. Use when the user asks to commit their changes in ~/dotfiles, or invokes /commit there.
+description: Commit all uncommitted changes in the dotfiles repo, routing cross-platform changes to main and folding OS-specific changes into one commit per program on the current OS branch (arch or mac), then rebase every other branch onto main and push everything to origin. Use when the user asks to commit their changes in ~/dotfiles, or invokes /commit there.
 ---
 
 # Commit dotfiles changes across main and OS branches
@@ -35,6 +35,19 @@ After grouping by purpose as the global skill describes, tag each group **[main]
 - **Files missing from `main`:** if a change is to a file that exists only on the OS branch (check with `git cat-file -e main:<path>`), a [main] commit has to add the whole file to main. Point that out in the plan instead of quietly moving it.
 - **Unsure:** tag the group `[?]` and ask in the plan.
 
+## 2b. OS branches keep one commit per program
+
+This overrides the global skill's purpose-based grouping, **for OS-branch commits only** (`[main]` commits still follow the global skill). The goal is to keep the number of commits past `main` small and stable, and to make each one a complete answer to "what does this branch customize about program X?".
+
+- Every commit past `main` on an OS branch covers one program or area: `qtile, picom, nitrogen`, `bin: custom scripts`, `zsh`, `lazygit`, `zathura`, `yabai and skhd`, and so on. List them with `git log --format='%h %s' main..<os-branch>` and `git show --stat <sha>`.
+- **Group OS-specific changes by program, not by purpose.** All new qtile changes (a bug fix, a new widget, a keybinding) go together, and they go *into the existing qtile commit*. Don't add new commits next to it.
+- **Fold, don't append.** For each program group, find the existing OS-branch commit for that program. Its new content is that commit's changes plus the new hunks, and its message gets updated too.
+- **New program:** if no commit exists for the program yet, add one new commit for it. Its subject is the program name or names, in the same short style.
+- **Commit message for a program commit:** keep the short subject (the program names). The body is a bullet list of what the branch customizes for that program, one bullet per feature or fix, with the *why* when it isn't obvious. When folding, add or rewrite bullets for the new changes and keep the existing ones. The body should always describe the commit's whole current content, not just the latest edit.
+- A `[main]` change never goes into a program commit, even when it touches the same program.
+
+In the plan, show OS-branch changes as "fold into `<sha> <subject>`" or "new program commit", and give the full updated message for each.
+
 ## 3. Plan and approval
 
 Show the global skill's plan (full messages, files, hunks, files left out), split into sections:
@@ -51,7 +64,7 @@ Stop and wait for approval. Don't stage, commit, cherry-pick, rebase, or push an
 
 Work from the OS-branch checkout. Use temporary worktrees for other branches so the user's working tree, including any files left uncommitted, is never switched away. Put worktrees in a scratch or temp directory outside the repo.
 
-**a. Commit on the OS branch.** Run `git reset -q`. Commit all [main] groups first, then the [arch]/[mac] groups, staging as the global skill describes. Note the shas of the [main] commits (call them S1…Sn).
+**a. Commit on the OS branch.** Run `git reset -q`. Commit all [main] groups first, staging as the global skill describes, and note their shas (call them S1…Sn). Then make one temporary commit per OS-specific program group (each staged as its own group), and note which existing program commit each one folds into, or that it's a new program commit.
 
 **b. Move the shared commits to main.**
 
@@ -70,6 +83,22 @@ git rebase --autostash main
 ```
 
 Git drops S1…Sn here because they are already on `main`. `--autostash` puts back any uncommitted files the user chose to leave out. On conflict, run `git rebase --abort` and stop to report.
+
+**c2. Fold the program groups into their program commits.** Rebuild the OS branch on a detached worktree at `main`, in the branch's existing commit order. Keep the stash or uncommitted files in the user's checkout untouched.
+
+```bash
+OLD=$(git rev-parse <os-branch>)
+git worktree add --detach <tmp>/re main
+# for each existing program commit P, in order:
+git -C <tmp>/re cherry-pick -n P <temporary commits that fold into P...>
+git -C <tmp>/re commit -F <updated message for P>
+# then append new program commits, if any
+git diff --quiet $OLD <tmp>/re-HEAD && echo identical    # tree must match exactly
+git worktree remove <tmp>/re
+git reset --keep <new-head>                               # in the user's OS-branch checkout
+```
+
+If the trees differ, or a cherry-pick conflicts, abort, leave the OS branch at `$OLD` (the temporary commits on top are fine), and stop to report. A fold that conflicts usually means the new hunk depends on a commit that comes later. Ask whether to move the group or keep it as a separate commit.
 
 **d. Rebase every other branch onto main**, one at a time:
 
@@ -107,7 +136,7 @@ git status -sb                                         # after pushing: OS branc
 ```
 
 Report:
-- the commits added to `main` and to the OS branch
+- the commits added to `main`, and for the OS branch, which program commits were updated (old → new sha) and which were created
 - which branches were rebased, and which were skipped or failed and why (with the conflicting files)
 - the starting shas, for recovery
 - which branches were pushed, and any push that was rejected or skipped and why
