@@ -12,8 +12,8 @@ return {
       vim.keymap.set("n", "gd", vim.lsp.buf.definition, { noremap = true, silent = true })
       vim.keymap.set("n", "K", vim.lsp.buf.hover, { noremap = true, silent = true })
 
-      vim.lsp.config("ts_ls", require("user.langtools.lsp.ts_ls"))
-      vim.lsp.enable("ts_ls")
+      -- vim.lsp.config("ts_ls", require("user.langtools.lsp.ts_ls"))
+      -- vim.lsp.enable("ts_ls")
 
       vim.lsp.config("lua_ls", require("user.langtools.lsp.lua_ls"))
       vim.lsp.enable("lua_ls")
