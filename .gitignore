@@ -4,6 +4,7 @@ custom_scripts/
 lazygit/state.yml
 opencode/*
 opencode
-agents/skills/synced/
+claude/skills/synced/
 agentskills/
 dotfiles/
+claude/skills/.trash/

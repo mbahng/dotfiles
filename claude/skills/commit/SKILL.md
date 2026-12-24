@@ -17,7 +17,7 @@ Turn every uncommitted change in the repository (staged, unstaged, and untracked
 
 ## Repo-specific commit skills
 
-Before anything else, check the repo root (`git rev-parse --show-toplevel`) for a repo-level commit skill at `.agents/skills/commit/SKILL.md` or `.claude/skills/commit/SKILL.md`. If one exists, read it and follow it. It builds on this skill, and wherever the two conflict (branch routing, pushing, message style), the repo skill wins.
+Before anything else, check the repo root (`git rev-parse --show-toplevel`) for a repo-level commit skill at `.claude/skills/commit/SKILL.md`. If one exists, read it and follow it. It builds on this skill, and wherever the two conflict (branch routing, pushing, message style), the repo skill wins.
 
 ## Workflow
 

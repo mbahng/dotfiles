@@ -7,13 +7,11 @@ Some useful symlinks.
 ```
 ln -s ~/dotfiles/conda/condarc ~/.condarc
 
-# coding agents (harness-agnostic config in agents/)
-mkdir -p ~/.claude ~/.codex ~/.agents
-ln -sfn ~/dotfiles/agents/AGENTS.md ~/.claude/CLAUDE.md
-ln -sfn ~/dotfiles/agents/claude/settings.json ~/.claude/settings.json
-ln -sfn ~/dotfiles/agents/skills ~/.claude/skills
-ln -sfn ~/dotfiles/agents/AGENTS.md ~/.codex/AGENTS.md
-ln -sfn ~/dotfiles/agents/skills ~/.agents/skills
+# claude code (global config in claude/)
+mkdir -p ~/.claude
+ln -sfn ~/dotfiles/claude/CLAUDE.md ~/.claude/CLAUDE.md
+ln -sfn ~/dotfiles/claude/settings.json ~/.claude/settings.json
+ln -sfn ~/dotfiles/claude/skills ~/.claude/skills
 ```
 
 ## Debugging Neovim Startup

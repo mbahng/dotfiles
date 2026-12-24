@@ -5,7 +5,7 @@ description: Commit all uncommitted changes in the dotfiles repo, routing cross-
 
 # Commit dotfiles changes across main and OS branches
 
-This repo keeps shared config on `main` and OS-specific config on long-lived branches (`arch`, `mac`, plus older ones like `ubuntu`, `windows`, `dcc`) that sit on top of `main`. This skill builds on the user's global commit skill at `agents/skills/commit/SKILL.md` in this repo (also `~/.claude/skills/commit/SKILL.md`). Read that first. Everything in it still applies: group by purpose, split files by hunk, write informative messages, never change file contents, get approval before committing, and verify at the end. This file adds where each commit goes and what happens to the other branches.
+This repo keeps shared config on `main` and OS-specific config on long-lived branches (`arch`, `mac`, plus older ones like `ubuntu`, `windows`, `dcc`) that sit on top of `main`. This skill builds on the user's global commit skill at `claude/skills/commit/SKILL.md` in this repo (also `~/.claude/skills/commit/SKILL.md`). Read that first. Everything in it still applies: group by purpose, split files by hunk, write informative messages, never change file contents, get approval before committing, and verify at the end. This file adds where each commit goes and what happens to the other branches.
 
 **Push automatically.** Once the user approves the plan, commit, cherry-pick, rebase, and push without asking again. This overrides the global skill's "don't push unless asked". The plan approval covers the force-pushes of rebased branches too.
 
@@ -28,7 +28,7 @@ git fetch origin               # updates remote-tracking refs only
 
 After grouping by purpose as the global skill describes, tag each group **[main]** or **[arch]/[mac]**. Sort at the hunk level: a shared file can still contain OS-only lines.
 
-- **[main], used on both systems:** `shell/zsh`, `shell/tmux`, `shell/bash`, `editor/nvim`, `editor/vim`, `lazygit`, `conda`, `agents/`, `.agents/`, `README.md`, `.gitignore` entries that apply everywhere, and `bin/` scripts that work on both.
+- **[main], used on both systems:** `shell/zsh`, `shell/tmux`, `shell/bash`, `editor/nvim`, `editor/vim`, `lazygit`, `conda`, `claude/`, `.claude/`, `README.md`, `.gitignore` entries that apply everywhere, and `bin/` scripts that work on both.
 - **[arch]:** `qtile/`, `picom/`, `nitrogen/`, X11/Wayland, pacman/yay, systemd, and Linux-only paths or tools.
 - **[mac]:** `yabai/`, `skhd/`, `hammerspoon/`, `sketchybar/`, `ubersicht/`, Homebrew paths (`/opt/homebrew`), `pbcopy`/`open`/macOS-only tools, and macOS-only aliases such as `python3`/`pip3` shims.
 - **Decide by content, not by directory**, when a change could go either way: does this line make sense on the other OS? For example, a zsh alias that calls `pacman` is [arch] even though `.zshrc` is shared.
