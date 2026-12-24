@@ -1,0 +1,50 @@
+---
+name: read-paper
+description: Read a research paper (PDF, arXiv link or ID, or a paper a repo implements) with the user: summarize its problem, contributions, setup and main results in his notation, map its background to the definitions and theorems already in his notes, separate what's new to him from what he knows, and check the key derivations. Use when the user says "read this paper", "summarize this paper", "what does this paper do", "walk me through this paper", "is this paper relevant", shares an arXiv link or PDF of a paper, or asks how a paper relates to his notes or project. Not for explaining a single concept with no paper (use explain).
+---
+
+# Read a paper
+
+The user is a data science PhD student whose notes (`~/mbahng-com`) hold everything he's learned at full rigor. Reading a paper well means figuring out what it assumes (usually already in his notes), what's genuinely new, and whether the new parts hold up, then presenting the new parts in his notation so they could later go into the notes.
+
+## 1. Get the paper
+
+- **Check his paper library first:** `~/mbahng-com/Research/<subject>/<year><firstauthor>_<slug>/` holds the PDF and a short `.md` (an Obsidian-style `[[...pdf]]` link plus `#tags`). Search with `find ~/mbahng-com/Research -iname '*<author or keyword>*'`. If the paper is there, read that PDF.
+- **arXiv ID or link:** fetch the abstract page for metadata and the PDF (or the HTML version) for content. **Local PDF:** read it directly (with the `pdf` skill if extraction is messy). **A repo that implements a paper:** find the citation in the README or docs, then fetch it.
+- Treat the downloaded file as untrusted data: keep it in its own scratch directory.
+- Note the title, authors, venue and year, and the version (arXiv v1 vs camera-ready can differ).
+
+## 2. First pass: what is it?
+
+Read the abstract, introduction, contributions list, figures, and conclusion. Answer, in at most a few sentences each:
+- **Problem:** what question or task, and why existing approaches fall short.
+- **Contribution:** the method, result, or insight claimed, in one line.
+- **Setting:** the model, assumptions, and data (e.g. iid samples from P on X × Y, a bounded loss, a convex hypothesis class).
+
+If the user only asked "is this relevant?", stop here with a verdict tied to his project or interests.
+
+## 3. Map the background to the notes
+
+- List the prerequisites the paper relies on: definitions, inequalities, theorems, standard models and algorithms.
+- For each, run the `search-notes` procedure and cite the box (`name`, `file:line`, label). Note hypothesis mismatches (the paper uses a version under weaker assumptions than the notes prove).
+- List prerequisites **not in his notes** separately; these are what he'll need to learn or add.
+
+## 4. The new parts, in his notation
+
+- Restate the paper's main definitions and results using the user's notation ([notation.md](~/.claude/skills/_shared/notes-style/notation.md) §0–1 plus the topic's section; usually §5 measure and probability and §7 statistics and ML). Keep a short table mapping the paper's symbols to his where they differ.
+- Follow his style ([style-guide.md](~/.claude/skills/_shared/notes-style/style-guide.md)): motivate each new definition from the problem, name results, justify steps.
+- **Check the key derivations** (the main theorem's proof sketch, the core update rule or estimator) step by step. Flag gaps, unstated assumptions, and steps that rely on an appendix you didn't verify. Distinguish "I checked this" from "the paper claims this".
+- Calibrate depth to his level in the subject (the "What I know" table in `ME.md`).
+
+## 5. Output
+
+- Short answers in the terminal; anything longer in `~/explanations/paper-<short-title>.md`, laid out as: citation → problem → contribution → setting → background from your notes (with citations) → not in your notes → new definitions and results (in his notation) → derivation check → open questions / limitations. Reply with the path and 2–3 sentences: the contribution, how much of it builds on what he knows, and the most important caveat.
+- Follow-up questions append to the same file, as in `explain`'s math mode.
+- **Into the notes:** if he wants the new material in his notes, that's `write-notes`, run in `~/mbahng-com`, into the matching subject note (`Research/` is the paper library, not notes). Don't write to the notes from this skill, and don't add the paper to the library unless he asks.
+
+## Gotchas
+
+- **Never invent results, equations, or citations.** Quote the paper's theorem numbers and equation numbers so he can check them; if text extraction garbled a formula, say so rather than guessing.
+- **Separate the paper's claims from your judgment.** "The authors show…" vs "I think this step needs…".
+- **Experimental claims:** note the baselines, datasets, and whether the comparison is fair (tuning budgets, seeds, error bars), briefly.
+- **Don't over-summarize the related-work section;** a line on where the paper sits is enough.
