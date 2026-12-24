@@ -8,3 +8,5 @@ claude/skills/synced/
 agentskills/
 dotfiles/
 claude/skills/.trash/
+.DS_Store
+editor/nvim/*.log
