@@ -1,11 +1,12 @@
 ---
 name: commit
-description: Commit all current uncommitted changes in a git repository as a series of commits grouped by purpose, not by the order the edits were made, each with a message that explains what was done. Use when the user asks to commit their changes, commit everything, "commit all of this", clean up their working tree into commits, or invokes /commit.
+description: >-
+  Commit all current uncommitted changes in a git repository as a series of commits grouped by purpose, not by the order the edits were made, each with a message that explains what was done, then push once the user approves the plan. Use when the user asks to commit their changes, commit everything, "commit all of this", clean up their working tree into commits, or invokes /commit.
 ---
 
 # Commit all changes, grouped by purpose
 
-Turn every uncommitted change in the repository (staged, unstaged, and untracked) into a series of commits. Group changes by **what they are for**, not by when they were made or which file they are in. Every commit gets a message that tells a future reader what changed and why.
+Turn every uncommitted change in the repository (staged, unstaged, and untracked) into a series of commits, then push them. Group changes by **what they are for**, not by when they were made or which file they are in. Every commit gets a message that tells a future reader what changed and why.
 
 ## Principles
 
@@ -38,7 +39,7 @@ If anything is already staged, treat it as a hint that the user wanted those cha
 
 Don't commit these. List them for the user at the end:
 - Likely secrets: `.env*`, credentials, tokens, private keys, `*.local.json` settings that hold personal or machine-specific data.
-- Generated or cache output that should be in `.gitignore`: `__pycache__/`, `.mypy_cache/`, `node_modules/`, build artifacts, editor swap files, large binaries.
+- Generated or cache output that should be in `.gitignore`: `__pycache__/`, `.mypy_cache/`, `node_modules/`, build artifacts, editor swap files, large binaries, and macOS `.DS_Store` files.
 
 If a gitignore entry is clearly missing, suggest adding one. Don't add it unless the user asks.
 
@@ -57,7 +58,7 @@ Rules of thumb:
 - A new file and the edits that wire it in (imports, config entries, keybindings) go in the same commit.
 - Don't make tiny commits for their own sake. If a set of small changes really shares one purpose, keep it as one commit.
 
-Show the plan to the user as a numbered list of commits in order. For each one, give the full proposed commit message and its files (mark split files "(partial)" and say which hunks go where). Include the list of files being left out. **Stop and wait for the user to approve.** Don't stage or commit anything until they do. If they ask for changes (regroup, reorder, reword, leave something out), revise the plan and show it again. Wait for approval again unless the changes were trivial wording edits.
+Show the plan to the user as a numbered list of commits in order. For each one, give the full proposed commit message and its files (mark split files "(partial)" and say which hunks go where). Include the list of files being left out. **Stop and wait for the user to approve.** Don't stage or commit anything until they do. Approving the plan also authorizes the push in step 7, so don't ask again before pushing. If they ask for changes (regroup, reorder, reword, leave something out), revise the plan and show it again. Wait for approval again unless the changes were trivial wording edits.
 
 ### 4. Stage and commit each group in order
 
@@ -120,5 +121,24 @@ Report:
 - the commits made: subject plus a one-line summary of each
 - any files deliberately left uncommitted, and why
 - any mixed hunks that were put into a single group
+- the result of the push (step 7)
 
-Don't push unless the user asks.
+### 7. Push
+
+The user's approval of the plan covers pushing, so push right after verifying, without asking again:
+
+```bash
+git push               # current branch to its upstream
+```
+
+- If the push is rejected because the remote is ahead, run `git pull --rebase` and push again. If the rebase conflicts, stop and ask.
+- If the branch has no upstream, or the repo skill or `CLAUDE.md` gives different push rules (which remote, which branch, pull first), follow those. If it's unclear where the branch should go, ask.
+- Never force-push unless the repo skill says to.
+- Don't push if the user said not to, or approved only the commits.
+
+## Gotchas
+
+- **`git add -p` and other interactive flags don't work here;** stage hunks by building a patch and `git apply --cached --recount` (step 4).
+- **An untracked file only shows up in `git diff` after `git add -N`;** you need that before splitting it by hunk.
+- **Write patches to the scratchpad, never the repo,** or they end up in the next commit.
+- **A pre-commit hook may reformat files.** If the working tree differs from the start after committing, report it instead of committing the hook's changes silently.

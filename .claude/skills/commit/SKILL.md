@@ -1,13 +1,14 @@
 ---
 name: commit
-description: Commit all uncommitted changes in the dotfiles repo, routing cross-platform changes to main and folding OS-specific changes into one commit per program on the current OS branch (arch or mac), then rebase every other branch onto main and push everything to origin. Use when the user asks to commit their changes in ~/dotfiles, or invokes /commit there.
+description: >-
+  Commit all uncommitted changes in the dotfiles repo, routing cross-platform changes to main and folding OS-specific changes into one commit per program on the current OS branch (arch or mac), then rebase every other branch onto main and push everything to origin. Use when the user asks to commit their changes in ~/dotfiles, or invokes /commit there.
 ---
 
 # Commit dotfiles changes across main and OS branches
 
 This repo keeps shared config on `main` and OS-specific config on long-lived branches (`arch`, `mac`, plus older ones like `ubuntu`, `windows`, `dcc`) that sit on top of `main`. This skill builds on the user's global commit skill at `claude/skills/commit/SKILL.md` in this repo (also `~/.claude/skills/commit/SKILL.md`). Read that first. Everything in it still applies: group by purpose, split files by hunk, write informative messages, never change file contents, get approval before committing, and verify at the end. This file adds where each commit goes and what happens to the other branches.
 
-**Push automatically.** Once the user approves the plan, commit, cherry-pick, rebase, and push without asking again. This overrides the global skill's "don't push unless asked". The plan approval covers the force-pushes of rebased branches too.
+**Push automatically.** Once the user approves the plan, commit, cherry-pick, rebase, and push without asking again. The global skill also pushes on approval; here the plan approval covers the force-pushes of rebased branches too.
 
 ## 1. Preflight
 
@@ -28,9 +29,9 @@ git fetch origin               # updates remote-tracking refs only
 
 After grouping by purpose as the global skill describes, tag each group **[main]** or **[arch]/[mac]**. Sort at the hunk level: a shared file can still contain OS-only lines.
 
-- **[main], used on both systems:** `shell/zsh`, `shell/tmux`, `shell/bash`, `editor/nvim`, `editor/vim`, `lazygit`, `conda`, `claude/`, `.claude/`, `README.md`, `.gitignore` entries that apply everywhere, and `bin/` scripts that work on both.
+- **[main], used on both systems:** `shell/zsh`, `shell/tmux`, `shell/bash`, `editor/nvim`, `editor/vim`, `lazygit`, `conda`, `claude/`, `.claude/`, `README.md`, `.gitignore` entries that apply everywhere, and nothing under `bin/`: it exists only on the OS branches, so a script that works on both has to be added to `main` as a new file (see "Files missing from `main`" below).
 - **[arch]:** `qtile/`, `picom/`, `nitrogen/`, X11/Wayland, pacman/yay, systemd, and Linux-only paths or tools.
-- **[mac]:** `yabai/`, `skhd/`, `hammerspoon/`, `sketchybar/`, `ubersicht/`, Homebrew paths (`/opt/homebrew`), `pbcopy`/`open`/macOS-only tools, and macOS-only aliases such as `python3`/`pip3` shims.
+- **[mac]:** `yabai/`, `skhd/`, `hammerspoon/`, Homebrew paths (`/opt/homebrew`), `pbcopy`/`open`/macOS-only tools, and macOS-only aliases such as `python3`/`pip3` shims.
 - **Decide by content, not by directory**, when a change could go either way: does this line make sense on the other OS? For example, a zsh alias that calls `pacman` is [arch] even though `.zshrc` is shared.
 - **Files missing from `main`:** if a change is to a file that exists only on the OS branch (check with `git cat-file -e main:<path>`), a [main] commit has to add the whole file to main. Point that out in the plan instead of quietly moving it.
 - **Unsure:** tag the group `[?]` and ask in the plan.
@@ -39,7 +40,7 @@ After grouping by purpose as the global skill describes, tag each group **[main]
 
 This overrides the global skill's purpose-based grouping, **for OS-branch commits only** (`[main]` commits still follow the global skill). The goal is to keep the number of commits past `main` small and stable, and to make each one a complete answer to "what does this branch customize about program X?".
 
-- Every commit past `main` on an OS branch covers one program or area: `qtile, picom, nitrogen`, `bin: custom scripts`, `zsh`, `lazygit`, `zathura`, `yabai and skhd`, and so on. List them with `git log --format='%h %s' main..<os-branch>` and `git show --stat <sha>`.
+- Every commit past `main` on an OS branch covers one program or area: on `arch`: `qtile, picom, nitrogen`, `bin: custom scripts`, `zsh`, `zathura`; on `mac`: `yabai and skhd`, `hammerspoon`, `bin: custom scripts`, `zsh`. List them with `git log --format='%h %s' main..<os-branch>` and `git show --stat <sha>`.
 - **Group OS-specific changes by program, not by purpose.** All new qtile changes (a bug fix, a new widget, a keybinding) go together, and they go *into the existing qtile commit*. Don't add new commits next to it.
 - **Fold, don't append.** For each program group, find the existing OS-branch commit for that program. Its new content is that commit's changes plus the new hunks, and its message gets updated too.
 - **New program:** if no commit exists for the program yet, add one new commit for it. Its subject is the program name or names, in the same short style.
@@ -93,9 +94,10 @@ git worktree add --detach <tmp>/re main
 git -C <tmp>/re cherry-pick -n P <temporary commits that fold into P...>
 git -C <tmp>/re commit -F <updated message for P>
 # then append new program commits, if any
-git diff --quiet $OLD <tmp>/re-HEAD && echo identical    # tree must match exactly
+NEW=$(git -C <tmp>/re rev-parse HEAD)
+git diff --quiet $OLD $NEW && echo identical              # tree must match exactly
 git worktree remove <tmp>/re
-git reset --keep <new-head>                               # in the user's OS-branch checkout
+git reset --keep $NEW                                     # in the user's OS-branch checkout
 ```
 
 If the trees differ, or a cherry-pick conflicts, abort, leave the OS branch at `$OLD` (the temporary commits on top are fine), and stop to report. A fold that conflicts usually means the new hunk depends on a commit that comes later. Ask whether to move the group or keep it as a separate commit.
@@ -112,7 +114,7 @@ git worktree remove <tmp>/<b>
 - If the local `<b>` is strictly behind `origin/<b>`, fast-forward it first (`git branch -f <b> origin/<b>`). If they have diverged, skip that branch and report it.
 - On conflict, run `git -C <tmp>/<b> rebase --abort`, remove the worktree, note that the branch failed, and **continue with the remaining branches**. Don't try to resolve the conflict.
 
-**e. Push.** Push only after the verify checks in step 5 pass (each rebased branch has `main` as an ancestor, no stray worktrees):
+**e. Push.** First check that each rebased branch has `main` as an ancestor (`git merge-base --is-ancestor main <b>`) and that `git worktree list` shows no temporary worktrees. Then:
 
 ```bash
 git push origin main
@@ -125,7 +127,7 @@ git push --force-with-lease origin <os-branch> <b1> <b2> ...   # only branches t
 
 ## 5. Verify and report
 
-Run these before the push in step 4e, then once more after it:
+After pushing:
 
 ```bash
 git status --short                                     # only the files deliberately left out
@@ -140,3 +142,10 @@ Report:
 - which branches were rebased, and which were skipped or failed and why (with the conflicting files)
 - the starting shas, for recovery
 - which branches were pushed, and any push that was rejected or skipped and why
+
+## Gotchas
+
+- **Rebasing rewrites every OS branch's SHAs.** Record the starting SHAs before step 4; they're the only easy way back (`git branch -f <b> <sha>`).
+- **Never switch the user's checkout** to `main` or another branch; use worktrees in the scratchpad, and make sure `git worktree list` is clean at the end.
+- **`~/.ssh/config` is not in this repo** and must never be added; the repo is public.
+- **A rejected `--force-with-lease` means the remote moved.** Don't retry with `--force`; fetch, look at what changed, and report.
