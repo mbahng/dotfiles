@@ -1,0 +1,72 @@
+---
+name: learn-from-correction
+description: Use whenever the user corrects something you said or did, or you discover that an earlier claim, step, or change of yours was wrong. Triggers on pushback like "that's wrong", "no,", "that's not right", "you missed", "you forgot", "isn't it actually…?", "are you sure?", "that doesn't work", "check again", "that's not what I asked", or a correction stated without comment (the user just gives the right value, symbol, or fact). Also use when you catch your own mistake mid-task. After fixing the mistake, record a lesson so the same mistake doesn't happen again in future sessions.
+---
+
+# Learn from a correction
+
+A correction is evidence of a blind spot. Fixing the instance helps this conversation; recording the lesson helps every future one. Do both, quickly, without derailing the user's actual work.
+
+## 1. Fix it first
+
+- **Check that the user is right** before agreeing. Re-read the source, re-derive the step, or re-run the code. If the user is mistaken, say so politely and show why; don't record anything. If it's genuinely ambiguous, say what each reading implies.
+- **Fix the instance:** give the corrected answer, or redo the edit. Acknowledge in one clause ("Right, I conflated X and Y."), no extended apology.
+- **Look for the same mistake elsewhere** in what you've produced this session (other equations in the file, other call sites, other branches) and fix those too. Say what else you fixed.
+
+## 2. Find the root cause
+
+Ask why the mistake happened, not just what it was. Typical causes:
+- **Didn't check:** stated something from memory instead of reading the file, the notes, the docs, or running the code.
+- **Wrong default:** used a convention, notation, tool, or API from elsewhere instead of the user's or the repo's (e.g. `𝒜` for a σ-algebra instead of `Σ`, GNU `sed` flags on macOS).
+- **Missed context:** ignored something the user said earlier, a file's existing style, or a constraint in `CLAUDE.md` or a skill.
+- **Overgeneralized:** applied a rule outside the setting where it holds (dropped a hypothesis, assumed finite-dimensional, assumed a single-threaded path).
+- **Skill gap:** a skill's instructions were missing, ambiguous, or wrong for this case.
+- **One-off slip:** a typo, arithmetic slip, or misread number with no pattern behind it.
+
+## 3. Decide whether it's worth recording
+
+Record a lesson when the mistake could plausibly recur: a wrong default, a missed check, a misunderstood preference, a skill gap, a fact about the user's setup or notes or repo that you got wrong.
+
+**Don't record** one-off slips with no generalizable rule, or anything already covered by an existing rule you simply failed to follow. In the second case, make the existing rule more prominent or more specific instead of adding a duplicate (e.g. move it up, bold it, add the concrete example that tripped you).
+
+## 4. Write the lesson as a check
+
+A good lesson is a rule future-you can act on at the moment the mistake would happen. Write it as:
+
+```
+- **<Imperative rule, specific enough to check>.** <Why, in one clause: what went wrong.> <Optional: a minimal wrong → right example.>
+```
+
+Examples:
+- **Before using `sed -i` on macOS, write `sed -i ''`.** BSD sed treats the next argument as the backup suffix.
+- **Cite the notes' label exactly as written; grep for it rather than guessing kebab-case.** Some labels are snake_case (`thm:set_prop_elementary_sets`).
+- **When a theorem in the notes assumes σ-finiteness, keep that hypothesis in the explanation.** Tonelli was applied to a non-σ-finite measure.
+
+Avoid: narratives ("Earlier I made a mistake when…"), vague advice ("be more careful with notation"), and rules so narrow they'll never fire again.
+
+## 5. Put it where it will be read
+
+Pick the most specific place that will be loaded when the same situation comes up again. All of these live in `~/dotfiles` (resolve `~/.claude/...` symlinks to their source before editing).
+
+| The mistake was about… | Write the lesson to |
+|---|---|
+| Something a skill covers (it happened while a skill was active, or a skill *should* have prevented it) | That skill's `Gotchas` section, or the reference file for that topic (e.g. notation or notes-style slip → `claude/skills/_shared/notes-style/notation.md` or `style-guide.md`, which every notes skill reads). Edit the existing rule if one is close. |
+| A general habit, preference, or tool behavior, not tied to one skill or repo | `~/dotfiles/claude/LESSONS.md`, under the matching heading (create the heading if needed). This file is imported by `CLAUDE.md`, so it's loaded every session. |
+| A fact about one specific repo (its architecture, conventions, commands, gotchas) | That project's memory (the auto-memory directory for the repo), as a `feedback` memory. Don't edit a repo's committed `CLAUDE.md` without asking, since others may share it. |
+| The user themselves (their background, how they want answers) | The `user`/`feedback` auto-memory, or `claude/ME.md` if it exists. |
+
+Before writing, read the target and check for an existing rule that already covers this. Merge into it rather than adding a near-duplicate. Keep `LESSONS.md` short: if it grows past ~50 rules, propose moving clusters of rules into the skill they belong to.
+
+## 6. Report in one line
+
+After the corrected answer, add one line so the user can veto or adjust:
+
+> Recorded: "<rule>" → `claude/skills/explain/references/math.md` (Gotchas).
+
+Or, if nothing was recorded: no line at all. Don't commit; the user commits their dotfiles with `/commit`.
+
+## Gotchas
+
+- **Don't let this hijack the conversation.** The user's question comes first; the lesson is one edit and one line, not a retrospective.
+- **Don't record a lesson the user hasn't confirmed is a mistake** when it's really a preference you guessed at. If the correction is "I'd prefer X", that's still worth recording, but phrase it as the user's preference.
+- **Several corrections in one session** may share one root cause. Look back at earlier lessons from this session and merge rather than adding one per instance.
