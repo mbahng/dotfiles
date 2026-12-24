@@ -52,7 +52,6 @@ command ssh -T -o BatchMode=yes -o ConnectTimeout=10 <host> 'bash -lc "<command>
 
 Claude can't type passwords or Duo codes, or drive an interactive shell. When the user needs one, suggest they run it with the `!` prefix:
 - `! ssh arch`, `! ssh dcc-cs`, or `! ssh dcc-cs-01` / `! ssh dcc-cs-02` to reattach to a tmux session on that node (`tmux attach -t <name>`)
-- `! remote <user>@<host>`: the Mac's `remote` script (`~/dotfiles/bin/remote`, mac branch, on PATH via `~/.local/bin`) reverse-forwards port 2489 for `lemonade` clipboard sharing with remote Neovim. lemonade isn't installed on the Mac right now (`~/.local/bin/lemonade` is a dangling symlink), so clipboard forwarding won't work until it's reinstalled; say so if the user relies on it.
 
 ## When it fails
 
