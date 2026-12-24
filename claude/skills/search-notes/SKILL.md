@@ -1,6 +1,6 @@
 ---
 name: search-notes
-description: Find the definitions, theorems, and derivations in the user's personal notes (~/mbahng-com) that are relevant to what he's working on, from any repository. Use when the user asks "is this in my notes?", "what do my notes say about X", "find the theorem I need for this", "what results from my notes apply here", "remind me of the derivation of X", or wants the math behind the current project mapped to his notes. Also use proactively inside other tasks when a result from the notes would justify or explain a step (cite it instead of re-deriving).
+description: Find the definitions, theorems, and derivations in the user's personal notes (~/mbahng-com) that are relevant to what he's working on, from any repository. Use when the user asks "is this in my notes?", "where in my notes do I define/prove X?", "what do my notes say about X", "find the theorem I need for this", "what results from my notes apply here", "remind me of the derivation of X", or wants the math behind the current project mapped to his notes. Use it even for a quick lookup of one definition or theorem, since it reports the exact label and every note that covers it. Also use proactively inside other tasks when a result from the notes would justify or explain a step (cite it instead of re-deriving).
 ---
 
 # Search notes
