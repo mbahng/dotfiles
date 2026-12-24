@@ -1,0 +1,183 @@
+[
+ {
+  "query": "Why does the dominated convergence theorem need the dominating function to be integrable? Walk me through it.",
+  "expect": [
+   "explain"
+  ]
+ },
+ {
+  "query": "Is Hoeffding's inequality in my notes? I need it for a confidence bound in this project.",
+  "expect": [
+   "search-notes"
+  ]
+ },
+ {
+  "query": "Which results from my notes would justify swapping the gradient and the expectation in a REINFORCE estimator?",
+  "expect": [
+   "search-notes"
+  ]
+ },
+ {
+  "query": "Read arXiv 1312.6114 and tell me what's new in it relative to what I already know.",
+  "expect": [
+   "read-paper"
+  ]
+ },
+ {
+  "query": "Explain the intuition behind the reparameterization trick.",
+  "expect": [
+   "explain"
+  ]
+ },
+ {
+  "query": "My training loss turns into NaN after about 200 steps. Can you figure out why?",
+  "expect": [
+   "debug"
+  ]
+ },
+ {
+  "query": "Walk me through what the collate function in data/loader.py does, step by step.",
+  "expect": [
+   "explain"
+  ]
+ },
+ {
+  "query": "test_attention started failing after yesterday's merge; it used to pass. Find out what broke.",
+  "expect": [
+   "debug"
+  ]
+ },
+ {
+  "query": "No, that's wrong: in my notes a sigma-algebra is written Sigma, not script A. Fix it and make sure you don't do that again.",
+  "expect": [
+   "learn-from-correction"
+  ]
+ },
+ {
+  "query": "Check whether my job on dcc-cs is still running and how long it has left.",
+  "expect": [
+   "remote"
+  ]
+ },
+ {
+  "query": "My script crashes with a CUDA out-of-memory error on the cluster but runs fine on my laptop. Why?",
+  "expect": [
+   "debug",
+   "remote"
+  ]
+ },
+ {
+  "query": "Write a Python function that computes the median of a list.",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "query": "Turn the debugging workflow we've been using into a reusable skill for my setup.",
+  "expect": [
+   "skill-builder"
+  ]
+ },
+ {
+  "query": "My search-notes skill doesn't fire when I ask where something is defined in my notes. Fix its description.",
+  "expect": [
+   "skill-builder"
+  ]
+ },
+ {
+  "query": "Make a new skill that keeps the BibTeX entries in my papers consistent.",
+  "expect": [
+   "skill-builder"
+  ]
+ },
+ {
+  "query": "Audit all of my Claude skills against the Agent Skills spec and fix what doesn't comply.",
+  "expect": [
+   "skill-builder"
+  ]
+ },
+ {
+  "query": "No, the remote skill should tell you to use dcc-cs-01 for my tmux sessions, not dcc-cs. Remember that.",
+  "expect": [
+   "learn-from-correction",
+   "skill-builder"
+  ]
+ },
+ {
+  "query": "Check the proofs in Math/Measure_Theory/sec/integration.tex for gaps or missing hypotheses.",
+  "expect": [
+   "audit-notes"
+  ],
+  "cwd": "~/mbahng-com"
+ },
+ {
+  "query": "Fix the broken hyperref links in the Measure_Theory note.",
+  "expect": [
+   "clean-notes"
+  ],
+  "cwd": "~/mbahng-com"
+ },
+ {
+  "query": "Add a subsection on Bernstein's inequality to my Concentration_of_Measure note.",
+  "expect": [
+   "write-notes"
+  ],
+  "cwd": "~/mbahng-com"
+ },
+ {
+  "query": "Is the proof of Fubini's theorem in my measure theory notes actually correct?",
+  "expect": [
+   "audit-notes"
+  ],
+  "cwd": "~/mbahng-com"
+ },
+ {
+  "query": "Explain the proof of Fubini's theorem in my notes; I don't get why sigma-finiteness is needed.",
+  "expect": [
+   "explain"
+  ],
+  "cwd": "~/mbahng-com"
+ },
+ {
+  "query": "Where in my notes do I define uniform integrability?",
+  "expect": [
+   "search-notes"
+  ],
+  "cwd": "~/mbahng-com"
+ },
+ {
+  "query": "Standardize the labels and quotes in the Probability_Theory note.",
+  "expect": [
+   "clean-notes"
+  ],
+  "cwd": "~/mbahng-com"
+ },
+ {
+  "query": "Summarize the Cardano games of chance paper in my Research folder and how it relates to my probability notes.",
+  "expect": [
+   "read-paper"
+  ],
+  "cwd": "~/mbahng-com"
+ },
+ {
+  "query": "commit everything I've changed and push it",
+  "expect": [
+   "commit"
+  ],
+  "cwd": "~/dotfiles"
+ },
+ {
+  "query": "I just opened this repo, get me up to speed on how it's organized before I change my tmux config",
+  "expect": [
+   "init-session"
+  ],
+  "cwd": "~/dotfiles"
+ },
+ {
+  "query": "What's the difference between git rebase and git merge?",
+  "expect": [
+   "none"
+  ],
+  "cwd": "~/dotfiles"
+ }
+]
