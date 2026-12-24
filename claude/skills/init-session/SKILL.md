@@ -1,29 +1,66 @@
 ---
 name: init-session
-description: Use at the start of a session working anywhere in ~/dotfiles (or one of its subdirectories) to get oriented before making changes. Covers what the repo is, how it's laid out, and conventions to follow. Trigger on phrases like "what's in this repo", "get me up to speed", starting a fresh session in this repo, or before editing dotfiles for the first time in a conversation.
+description: Use at the start of a session working anywhere in ~/dotfiles (or one of its subdirectories) to get oriented before making changes. Covers what the repo is, the main + per-OS branch model, how it's laid out, and conventions to follow. Trigger on phrases like "what's in this repo", "get me up to speed", starting a fresh session in this repo, or before editing dotfiles for the first time in a conversation.
 ---
 
 # dotfiles repo overview
 
-`~/dotfiles` is mbahng's personal Arch Linux + qtile configuration repo: plain config files plus a README pointing to a GitHub Wiki for setup guides and troubleshooting notes. There is no build system and no tests — changes take effect by symlinking a file into its real location (see README for the pattern, e.g. `ln -s ~/dotfiles/conda/condarc ~/.condarc`) and, for shell/WM configs, reloading or restarting the relevant program.
+`~/dotfiles` is Muchang's personal configuration repo for two machines, a Mac and an Arch Linux box: plain config files plus a README pointing to a GitHub Wiki for setup notes. The repo is public on GitHub. There is no build system and no tests: changes take effect by symlinking a file into its real location (patterns in the README, e.g. `ln -sfn ~/dotfiles/claude/CLAUDE.md ~/.claude/CLAUDE.md`) and reloading or restarting the program.
+
+## Branches
+
+- **`main`** holds config shared by both machines.
+- **`mac`** and **`arch`** are long-lived OS branches that sit on top of `main`, with one commit per program for OS-specific config. Older OS branches (`ubuntu`, `windows`, `dcc`) exist on origin and are kept rebased but not actively used.
+- Check the current branch first (`git branch --show-current`): it should match the OS (`uname -s`: Darwin → `mac`, Linux → `arch`). The files you see depend on it.
+- Commits go through the repo-level commit skill (`.claude/skills/commit/`), which routes shared changes to `main`, folds OS-specific ones into the right program commit, rebases every branch, and pushes.
 
 ## Layout
 
-| Dir | Contents |
+**Shared (`main`)**
+
+| Path | Contents |
 |---|---|
-| `bin/` | Personal utility scripts (`lap`, `vimtex`, `vstex`, `cs`, `vpn`, `desk`, `kakaotalk`, `wechat`, `run`, `template`) — likely symlinked onto `$PATH` |
-| `qtile/` | qtile window manager config: `config.py` (main config), `autostart.sh`, `mouse_sens.sh`, `quit_spokenly.sh`, `glossary.py`, `commands.md`. Ignore `__pycache__/` and `.mypy_cache/` |
-| `shell/` | `zsh/.zshrc`, `bash/.bashrc`/`.bash_profile`/`.bash_logout`, `tmux/.tmux.conf` |
-| `editor/` | `nvim/` (Lua config under `lua/`, `init.lua`, `after/`, `ftplugin/`, lazy.nvim-managed plugins per `lazy-lock.json`, has its own README) and `vim/.vimrc` |
-| `terminal_emulator/` | `kitty/kitty.conf`, `alacritty/alacritty.yml` + `.toml` |
-| `lazygit/config.yml`, `picom/picom.conf`, `nitrogen/` (`nitrogen.cfg`, `bg-saved.cfg`), `zathura/zathurarc` | Single-app configs |
-| `conda/` | `condarc` plus several exported environment YAMLs (`ember.yml`, `blade.yml`, `pca.yml`, `protopnext.yml`, `pytorch-base.yml`) |
-| `claude/` | Claude Code config, symlinked into `~/.claude`: `CLAUDE.md` (→ `~/.claude/CLAUDE.md`; formatting preferences — no 80-col hard-wrapping, 2-space indent unless a file already uses something else), `settings.json` (→ `~/.claude/settings.json`), and `skills/` (→ `~/.claude/skills`; this skill, plus `skills/synced/` which mirrors Anthropic's bundled skills like `pdf`, `pptx`, `xlsx`, `docx`, `skill-creator`, `morning`, `google-workspace`, `import-memory` — don't hand-edit `synced/`, it's managed externally) |
-| `.claude/` | Repo-level Claude Code config for the dotfiles repo itself: `skills/commit/` (branch routing for commits) and `settings.local.json` |
+| `shell/` | `zsh/.zshrc`, `bash/` (`.bashrc`, `.bash_profile`, `.bash_logout`), `tmux/.tmux.conf`. OS-specific zsh lines live in the OS branch's `zsh` commit. |
+| `editor/` | `nvim/` (Lua config: `init.lua`, `lua/`, `after/`, `ftplugin/`, lazy.nvim plugins pinned in `lazy-lock.json`, own README) and `vim/.vimrc` |
+| `terminal_emulator/` | `kitty/kitty.conf`, `alacritty/alacritty.toml` (+ legacy `.yml`) |
+| `lazygit/config.yml` | lazygit config |
+| `conda/` | `condarc` plus exported environment YAMLs. Legacy: Python environments are now managed with `uv`. |
+| `claude/` | Global Claude Code config, symlinked into `~/.claude` (see below) |
+| `.claude/skills/commit/` | Repo-level commit skill for this repo's branch routing |
+| `README.md`, `.gitignore` | Symlink commands; ignores (`claude/skills/synced/`, `claude/skills/.trash/`, `opencode/`, …) |
+
+**`mac` only**
+
+| Path | Contents |
+|---|---|
+| `yabai/yabairc`, `skhd/skhdrc` | Tiling window manager and its hotkey daemon |
+| `hammerspoon/init.lua` | Hammerspoon automation |
+| `bin/` | Mac scripts (`remote`) |
+
+**`arch` only**
+
+| Path | Contents |
+|---|---|
+| `qtile/` | qtile window manager: `config.py`, `autostart.sh`, `mouse_sens.sh`, `quit_spokenly.sh`, `glossary.py`, `commands.md`. Ignore `__pycache__/`, `.mypy_cache/`. |
+| `picom/`, `nitrogen/`, `zathura/` | Compositor, wallpaper, PDF viewer |
+| `bin/` | Linux scripts (`lap`, `vimtex`, `vstex`, `cs`, `vpn`, `desk`, `kakaotalk`, `wechat`, `run`, `template`) |
+
+## `claude/`: global Claude Code config
+
+Everything here is symlinked into `~/.claude` on both machines and loads in every Claude Code session, in every project.
+
+| Path | Link | Contents |
+|---|---|---|
+| `CLAUDE.md` | `~/.claude/CLAUDE.md` | Global instructions: imports `ME.md` and `LESSONS.md` (absolute `@~/dotfiles/claude/...` paths, so they resolve through the symlink), standards, formatting rules, pointers to the notation/style references and the `learn-from-correction` skill |
+| `ME.md` | (imported) | Who Muchang is, what he knows at which level, tools, and how he wants answers |
+| `LESSONS.md` | (imported) | Rules learned from past corrections, maintained by `learn-from-correction` |
+| `settings.json` | `~/.claude/settings.json` | Shared by both OSes; the sound hooks branch on `uname` (`afplay` on macOS, `paplay` on Linux). Keep it OS-agnostic rather than forking it per branch. |
+| `skills/` | `~/.claude/skills` | Global skills: `explain`, `write-notes`, `clean-notes`, `commit`, `learn-from-correction`, `init-session`. `skills/_shared/notes-style/` holds `notation.md` and `style-guide.md`, used by the notes skills (no `SKILL.md`, so it isn't a skill). `skills/synced/` mirrors Anthropic's bundled skills and is managed externally: don't hand-edit it. |
 
 ## Conventions
 
-- Config files are edited in place in the repo, not in their symlinked destination — always resolve `~/.whatever` back to its source under `~/dotfiles/` before editing.
-- qtile config changes generally need a qtile restart/reload to take effect; shell configs need a new shell or `source`.
-- Treat `__pycache__/`, `.mypy_cache/`, and other generated/cache dirs under e.g. `qtile/` as noise, not content.
-- Follow `claude/CLAUDE.md` formatting rules repo-wide when editing code/config/LaTeX: no fixed-column hard-wrapping, 2-space indent by default (match existing file style when it differs).
+- Edit config at its source in the repo, not at the symlinked destination: resolve `~/.whatever` back to `~/dotfiles/...` before editing.
+- Window-manager config needs a reload (`yabai --restart-service`, `skhd --restart-service`, Hammerspoon reload, or qtile restart); shell config needs a new shell or `source`.
+- Use BSD-compatible commands on the Mac (`sed -i ''`, no GNU-only flags).
+- Treat `__pycache__/`, `.mypy_cache/`, and other generated or cache dirs as noise.
+- Follow `claude/CLAUDE.md` formatting rules repo-wide: no fixed-column hard-wrapping, 2-space indent by default (match a file's existing style when it differs).
