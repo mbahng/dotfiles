@@ -30,6 +30,6 @@ My notation and writing style are documented in `~/dotfiles/claude/skills/_share
 
 # Corrections
 
-Whenever the user corrects you, or you notice an earlier claim or change of yours was wrong, use the `learn-from-correction` skill after fixing it, so the lesson is recorded.
+Whenever the user corrects you, or you notice an earlier claim or change of yours was wrong, use the `learn-from-correction` skill after fixing it, so the lesson is recorded. This includes mistakes surfaced by your own checks (a validator, a test, a review subagent, a re-read) while you're busy with something else: fixing them quietly records nothing.
 
 @~/dotfiles/claude/LESSONS.md
