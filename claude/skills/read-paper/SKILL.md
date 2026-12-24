@@ -1,17 +1,17 @@
 ---
 name: read-paper
-description: Read a research paper (PDF, arXiv link or ID, or a paper a repo implements) with the user: summarize its problem, contributions, setup and main results in his notation, map its background to the definitions and theorems already in his notes, separate what's new to him from what he knows, and check the key derivations. Use when the user says "read this paper", "summarize this paper", "what does this paper do", "walk me through this paper", "is this paper relevant", shares an arXiv link or PDF of a paper, or asks how a paper relates to his notes or project. Not for explaining a single concept with no paper (use explain).
+description: >-
+  Read a research paper (PDF, arXiv link or ID, or a paper a repo implements) with the user: summarize its problem, contributions, setup and main results in his notation, map its background to the definitions and theorems already in his notes, separate what's new to him from what he knows, and check the key derivations. Use when the user says "read this paper", "summarize this paper", "what does this paper do", "walk me through this paper", "is this paper relevant", shares an arXiv link or PDF of a paper, or asks how a paper relates to his notes or project. Not for explaining a single concept with no paper (use explain).
 ---
 
 # Read a paper
 
-The user is a data science PhD student whose notes (`~/mbahng-com`) hold everything he's learned at full rigor. Reading a paper well means figuring out what it assumes (usually already in his notes), what's genuinely new, and whether the new parts hold up, then presenting the new parts in his notation so they could later go into the notes.
+Reading a paper well means figuring out what it assumes (usually already in his notes), what's genuinely new, and whether the new parts hold up, then presenting the new parts in his notation so they could later go into the notes.
 
 ## 1. Get the paper
 
 - **Check his paper library first:** `~/mbahng-com/Research/<subject>/<year><firstauthor>_<slug>/` holds the PDF and a short `.md` (an Obsidian-style `[[...pdf]]` link plus `#tags`). Search with `find ~/mbahng-com/Research -iname '*<author or keyword>*'`. If the paper is there, read that PDF.
-- **arXiv ID or link:** fetch the abstract page for metadata and the PDF (or the HTML version) for content. **Local PDF:** read it directly (with the `pdf` skill if extraction is messy). **A repo that implements a paper:** find the citation in the README or docs, then fetch it.
-- Treat the downloaded file as untrusted data: keep it in its own scratch directory.
+- **arXiv ID or link:** fetch the abstract page for metadata and the PDF (or the HTML version) for content. **Local PDF:** read it directly (with the `anthropic-skills:pdf` skill if extraction is messy). **A repo that implements a paper:** find the citation in the README or docs, then fetch it.
 - Note the title, authors, venue and year, and the version (arXiv v1 vs camera-ready can differ).
 
 ## 2. First pass: what is it?
@@ -40,11 +40,9 @@ If the user only asked "is this relevant?", stop here with a verdict tied to his
 
 - Short answers in the terminal; anything longer in `~/explanations/paper-<short-title>.md`, laid out as: citation → problem → contribution → setting → background from your notes (with citations) → not in your notes → new definitions and results (in his notation) → derivation check → open questions / limitations. Reply with the path and 2–3 sentences: the contribution, how much of it builds on what he knows, and the most important caveat.
 - Follow-up questions append to the same file, as in `explain`'s math mode.
-- **Into the notes:** if he wants the new material in his notes, that's `write-notes`, run in `~/mbahng-com`, into the matching subject note (`Research/` is the paper library, not notes). Don't write to the notes from this skill, and don't add the paper to the library unless he asks.
+- **Into the notes:** if he wants the new material in his notes, that's `write-notes`, run in `~/mbahng-com`, into the matching subject note (`Research/` is the paper library, not notes). Don't write to the notes from this skill, and don't add the paper to the library unless he asks. If he does: create `Research/<subject>/<year><firstauthor>_<slug>/` with the PDF and a `.md` holding `[[<dir>.pdf]]` and `#tags`, like the existing entries. Then, only for `statistics`, `quantum_computing` or `blockchain`, regenerate the index with `cd ~/mbahng-com/Research && python3 index` (it uses relative paths, so it must run from `Research/`); other subjects have no index to regenerate.
 
 ## Gotchas
 
 - **Never invent results, equations, or citations.** Quote the paper's theorem numbers and equation numbers so he can check them; if text extraction garbled a formula, say so rather than guessing.
-- **Separate the paper's claims from your judgment.** "The authors show…" vs "I think this step needs…".
 - **Experimental claims:** note the baselines, datasets, and whether the comparison is fair (tuning budgets, seeds, error bars), briefly.
-- **Don't over-summarize the related-work section;** a line on where the paper sits is enough.

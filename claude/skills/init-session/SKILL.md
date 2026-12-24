@@ -1,6 +1,7 @@
 ---
 name: init-session
-description: Use at the start of a session working anywhere in ~/dotfiles (or one of its subdirectories) to get oriented before making changes. Covers what the repo is, the main + per-OS branch model, how it's laid out, and conventions to follow. Trigger on phrases like "what's in this repo", "get me up to speed", starting a fresh session in this repo, or before editing dotfiles for the first time in a conversation.
+description: >-
+  Use when starting a session or a first edit anywhere in ~/dotfiles (or one of its subdirectories) to get oriented before making changes. Covers what the repo is, the main + per-OS branch model, how it's laid out, and conventions to follow. Trigger on phrases like "what's in this repo", "get me up to speed", starting a fresh session in this repo, or before editing dotfiles for the first time in a conversation.
 ---
 
 # dotfiles repo overview
@@ -55,12 +56,18 @@ Everything here is symlinked into `~/.claude` on both machines and loads in ever
 | `ME.md` | (imported) | Who Muchang is, what he knows at which level, tools, and how he wants answers |
 | `LESSONS.md` | (imported) | Rules learned from past corrections, maintained by `learn-from-correction` |
 | `settings.json` | `~/.claude/settings.json` | Shared by both OSes; the sound hooks branch on `uname` (`afplay` on macOS, `paplay` on Linux). Keep it OS-agnostic rather than forking it per branch. |
-| `skills/` | `~/.claude/skills` | Global skills: `explain`, `search-notes`, `remote`, `commit`, `learn-from-correction`, `init-session`. `skills/_shared/notes-style/` holds `notation.md` and `style-guide.md`, the user's notation and style for any math, in any repo (no `SKILL.md`, so it isn't a skill). The notes-only skills (`write-notes`, `clean-notes`, `audit-notes`) live in the notes repo at `~/mbahng-com/.claude/skills/`. `skills/synced/` mirrors Anthropic's bundled skills and is managed externally: don't hand-edit it. |
+| `skills/` | `~/.claude/skills` | Global skills: `explain`, `search-notes`, `read-paper`, `debug`, `remote`, `commit`, `learn-from-correction`, `skill-builder` (creates and audits skills; validator and trigger test in its `scripts/`), `init-session`. `skills/_shared/notes-style/` holds `notation.md` and `style-guide.md`, the user's notation and style for any math, in any repo (no `SKILL.md`, so it isn't a skill). The notes-only skills (`write-notes`, `clean-notes`, `audit-notes`) live in the notes repo at `~/mbahng-com/.claude/skills/`. `skills/synced/` mirrors Anthropic's bundled skills (see Gotchas). |
 
 ## Conventions
 
-- Edit config at its source in the repo, not at the symlinked destination: resolve `~/.whatever` back to `~/dotfiles/...` before editing.
 - Window-manager config needs a reload (`yabai --restart-service`, `skhd --restart-service`, Hammerspoon reload, or qtile restart); shell config needs a new shell or `source`.
-- Use BSD-compatible commands on the Mac (`sed -i ''`, no GNU-only flags).
 - Treat `__pycache__/`, `.mypy_cache/`, and other generated or cache dirs as noise.
-- Follow `claude/CLAUDE.md` formatting rules repo-wide: no fixed-column hard-wrapping, 2-space indent by default (match a file's existing style when it differs).
+
+## Gotchas
+
+- **`@` imports in `claude/CLAUDE.md` must be absolute** (`@~/dotfiles/claude/ME.md`). A relative `@ME.md` resolves against `~/.claude/` when the file is loaded through the symlink, and silently imports nothing.
+- **Claude Code writes to `settings.json`** (via `/config`) and may replace the `~/.claude/settings.json` symlink with a plain file. If `ls -la ~/.claude/settings.json` isn't a link, copy the changes into `claude/settings.json` and relink.
+- **Don't edit `claude/skills/synced/`**: it's overwritten by Anthropic's skill sync.
+- **Tracked junk on `main`:** `editor/.DS_Store` and `editor/nvim/nvim.log` are committed, and `.DS_Store` isn't in `.gitignore`. Don't commit more of them.
+- **The repo is public.** `~/.ssh/config`, keys and anything machine-private stay out of it (`.ssh/` is gitignored for that reason).
+- **macOS has BSD tools:** `sed -i ''`, no GNU-only flags.

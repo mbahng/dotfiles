@@ -5,8 +5,6 @@ For code: a file, function, module, subsystem, diff, bug, or design decision in 
 ## 1. Scope and orient
 
 - **Scope it first.** Pin down what the user wants to understand (one function? a whole request path? why a design choice was made?) and what they already know. Pick the few concepts the answer needs and leave the rest out.
-- **Read the repo's own guidance** before the code: `CLAUDE.md`, README, `docs/`, architecture notes, and the comments at the top of the relevant modules.
-- **Find the entrypoint** for the behavior in question (CLI command, API handler, training script, `main`, test that exercises it) and start from there rather than from the deepest helper.
 - **Big investigations:** when grounding means reading across many files or a long history, hand the read-only research to a subagent (Explore) with the question, the scope, and what to report (owning modules, the call path with `file:line`, anything surprising). Then write the explanation yourself from its findings. For a single file or function, just read it directly.
 
 ## 2. Trace the behavior
@@ -29,7 +27,7 @@ Keep recorded reasons and your own inference visibly apart ("The commit message 
 ## 4. Math inside the code
 
 When the code implements math (a loss, an estimator, an update rule, a numerical-stability trick):
-1. **State the math first**, in the user's notation: read [notation.md](../../_shared/notes-style/notation.md) §0–1 plus the topic's section (usually §7 stats/ML or §8 CS). Derive it with the math-mode rules ([math.md](math.md) §2 and §4.3): every step justified, shapes under terms.
+1. **State the math first**, in the user's notation: read [notation.md](~/.claude/skills/_shared/notes-style/notation.md) §0–1 plus the topic's section (usually §7 stats/ML or §8 CS). Derive it with the math-mode rules ([math.md](math.md) §2 and §4.3): every step justified, shapes under terms.
 2. **Map symbols to code** with a small table: symbol, variable name, shape/dtype, `file:line`. E.g. `W_Q` ↔ `self.q_proj.weight`, `(d_model, d_k)`, `model/attn.py:42`.
 3. **Point out where the code departs from the textbook formula** and why: log-space computation, fused kernels, a different normalization convention, an approximation, batching. These departures are usually what the user actually needs to understand.
 4. **Verify numerically when cheap:** a few lines comparing the repo's function against a naive implementation of the formula, with real output.
@@ -37,7 +35,7 @@ When the code implements math (a loss, an estimator, an update rule, a numerical
 
 ## 5. Structure
 
-Read [style-guide.md](../../_shared/notes-style/style-guide.md) §6 ("Programming / systems") and §7 before writing a file-length explanation. The shape:
+Read [style-guide.md](~/.claude/skills/_shared/notes-style/style-guide.md) §6 ("Programming / systems") and §7 before writing a file-length explanation. The shape:
 
 1. **Motivation:** what problem this code solves, or what would go wrong without it.
 2. **Overview diagram** for anything spanning more than two components: a small ASCII diagram of the components and what passes between them (works in both the terminal and Markdown).
@@ -51,4 +49,3 @@ Read [style-guide.md](../../_shared/notes-style/style-guide.md) §6 ("Programmin
 - **Trim listings, don't paraphrase them.** Show the real lines (with `…` for elisions) rather than rewritten pseudo-code that looks like the repo but isn't.
 - **Don't explain the framework** (PyTorch, React, Django) unless the user's question is about it; focus on what *this repo* does with it.
 - **Versions matter.** If behavior depends on a dependency's version, check the lockfile or installed version before explaining it.
-- **Stay read-only,** even if you spot a bug: point it out with `file:line` and let the user decide.

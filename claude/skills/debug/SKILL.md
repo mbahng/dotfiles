@@ -1,11 +1,12 @@
 ---
 name: debug
-description: Systematically find and fix the root cause of a bug, failing test, crash, wrong output, numerical issue (NaN, divergence, shape mismatch), or regression, especially in a large codebase. Use whenever the user reports that something is broken, errors, fails, hangs, gives wrong results, runs out of memory, "used to work", "works locally but not on the cluster", or asks "why is this failing / why does this happen" about code behavior, even if they don't say "debug" and haven't shown code yet. Not for explaining correct code (use explain) or for bugs in the user's editor/shell/tool config, which are fixed at their source in ~/dotfiles (still use this skill's loop, then edit there).
+description: >-
+  Systematically find and fix the root cause of a bug, failing test, crash, wrong output, numerical issue (NaN, divergence, shape mismatch), or regression, especially in a large codebase. Use whenever the user reports that something is broken, errors, fails, hangs, gives wrong results, runs out of memory, "used to work", "works locally but not on the cluster", or asks "why is this failing / why does this happen" about code behavior, even if they don't say "debug" and haven't shown code yet. Not for explaining correct code (use explain) or for bugs in the user's editor/shell/tool config, which are fixed at their source in ~/dotfiles (still use this skill's loop, then edit there).
 ---
 
 # Debug
 
-In a codebase too large to hold in context, guessing at fixes wastes time and leaves the real cause in place. Work the loop below: get a reliable reproduction, shrink it, find the cause with evidence, fix it at its root, and prove the fix with a test. The user's global standard applies throughout: never silence an error (no suppressions, forced types, swallowed exceptions, or fallback values that hide bad data).
+In a codebase too large to hold in context, guessing at fixes wastes time and leaves the real cause in place. Work the loop below: get a reliable reproduction, shrink it, find the cause with evidence, fix it at its root, and prove the fix with a test.
 
 ## 1. Reproduce
 
@@ -47,8 +48,7 @@ Briefly: the symptom, the root cause (with `file:line`), how you confirmed it, t
 
 ## Gotchas
 
-- **Don't fix before reproducing.** A plausible-looking fix to an unreproduced bug is a guess.
-- **One change at a time** while localizing; otherwise you can't tell which change mattered.
+- **The Mac has no CUDA** (Apple M3 Pro: MPS or CPU only). A bug that needs a GPU, or only appears with CUDA, has to be reproduced on `arch` (NVIDIA) or a `dcc-cs` GPU node; use the `remote` skill.
+- **Python projects use `uv`.** Run tests and scripts with `uv run pytest …` / `uv run python …`; a bare `python` may pick a different interpreter and give a misleading failure. Older projects may still have conda files.
 - **Don't delete or weaken a failing test** to make it pass, and don't mark it skipped or expected-to-fail, unless the user agrees the test itself is wrong.
 - **Ask before anything destructive or slow:** wiping caches or checkpoints, reinstalling environments, long GPU jobs, force-resetting a repo.
-- **Config bugs** in the user's own tools (Neovim, zsh, tmux, Claude Code, …) are fixed at their source in `~/dotfiles`, not in the deployed file.

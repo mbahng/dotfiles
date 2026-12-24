@@ -15,26 +15,25 @@ The user typically asks 3–10 follow-up questions after the first explanation. 
 ## 1. Ground it in the notes
 
 - **Scope it first.** Pin down what the user wants to understand and what they already know. Calibrate depth to the subject's level in the "What I know" table of `~/dotfiles/claude/ME.md` (loaded via `CLAUDE.md`): cite and skip basics in completed subjects, spell out steps that use newer machinery in level-2 subjects. If they're in a notes file, the material before the point they're asking about is what they already have.
-- **Find the concept in the notes** (the `search-notes` skill has the full search recipe). `grep -rn "label{\(def\|thm\|lem\|cor\|prop\):" ~/mbahng-com --include="*.tex" | grep -i <keyword>` (labels are mostly kebab-case, some snake_case), or grep the term inside `\begin{definition}[...]` / `\begin{theorem}[...]` titles. If the user points at a specific file, read the surrounding section, not just the one box.
-- **Cite every definition and theorem you rely on from the notes.** Whenever the explanation uses a result or definition the user would need to recall (Fatou's lemma, dominated convergence, the definition of a σ-algebra, an earlier lemma in the same file), find it in the notes and cite it with its name, `file:line`, and label, e.g. `Dominated Convergence Theorem (Math/Measure_Theory/sec/integration.tex:793, thm:dominated-convergence-theorem)`. Don't restate or re-prove it; the citation replaces the background. This applies in terminal replies too, and mirrors the user's habit of hyperlinking every prerequisite to the note that defines it.
+- **Find the concept in the notes** with the `search-notes` recipe (its §2 greps). If the user points at a specific file, read the surrounding section, not just the one box.
+- **Cite every definition and theorem you rely on from the notes.** Whenever the explanation uses a result or definition the user would need to recall (Fatou's lemma, dominated convergence, the definition of a σ-algebra, an earlier lemma in the same file), find it in the notes and cite it with its name, `file:line`, and label, e.g. `Dominated Convergence Theorem (Math/Measure_Theory/sec/integration.tex:794, thm:dominated-convergence-theorem)`. Don't restate or re-prove it; the citation replaces the background. This applies in terminal replies too, and mirrors the user's habit of hyperlinking every prerequisite to the note that defines it.
 - **If it isn't in the notes,** say so in a few words ("not in your notes") and state the result in one line, so the user knows it's new rather than something to look up.
 - **Match the notes' setting.** Use the same spaces, hypotheses, and conventions that the surrounding notes use (e.g. if the notes work with σ-finite measures or real vector spaces, so do you). If you need a different or more general setting, say so explicitly.
 - **If the notes have a gap or an error** (an empty proof, a "Trivial." that isn't, a wrong step), say so plainly and fill it in your explanation. Don't edit the notes.
 
 ## 2. Check the math
 
-- Settle the exact setting (spaces, hypotheses, notation) before deriving.
 - Check every step of a derivation yourself; never write "it can be shown". If a step is genuinely routine, say why in one clause.
 - For a claimed counterexample, verify it actually violates the conclusion and satisfies the other hypotheses.
 - For statistics/ML results where a numerical check is cheap, you may verify with a short Python script in the scratchpad and show the real output (style-guide §6, "Code appears to *verify* a result numerically").
 
 ## 3. Notation
 
-Always read [notation.md](../../_shared/notes-style/notation.md) §0–1 plus the section for the topic (sets, topology, algebra, measure and probability, analysis, stats/ML) before writing any formula, even in a short terminal answer. Use precisely those symbols: e.g. `(X, Σ, μ)` not `(X, 𝒜, μ)`, `(X, 𝒯)` with a script T, `G ≃ H` for group isomorphism but `X ≅ Y` for homeomorphism, `⊂` meaning ⊆, `\coloneqq`, `f^\prime`, `+\infty`. If the topic isn't covered, grep the matching notes folder for how the object is introduced before picking a symbol. §9 of that file says how to write the user's macros in Markdown and in the terminal.
+Always read [notation.md](~/.claude/skills/_shared/notes-style/notation.md) §0–1 plus the section for the topic (sets, topology, algebra, measure and probability, analysis, stats/ML) before writing any formula, even in a short terminal answer. Use precisely those symbols: e.g. `(X, Σ, μ)` not `(X, 𝒜, μ)`, `(X, 𝒯)` with a script T, `G ≃ H` for group isomorphism but `X ≅ Y` for homeomorphism, `⊂` meaning ⊆, `\coloneqq`, `f^\prime`, `+\infty`. If the topic isn't covered, grep the matching notes folder for how the object is introduced before picking a symbol. §9 of that file says how to write the user's macros in Markdown and in the terminal.
 
 ## 4. Structure
 
-Read [style-guide.md](../../_shared/notes-style/style-guide.md) §1–6 before writing to the file, but apply it within §0's brevity: these moves describe *how* to write what's needed, not a checklist of sections to include. The core moves:
+Read [style-guide.md](~/.claude/skills/_shared/notes-style/style-guide.md) §1–6 before writing to the file, but apply it within §0's brevity: these moves describe *how* to write what's needed, not a checklist of sections to include. The core moves:
 
 1. **Motivate before defining.** Start from the problem, a question, or a naive attempt that fails ("We would like…", "So how do we…?", "The problem is…"). End the motivation with "This motivates the following definition."
 2. **Definitions, then results, both named.** Give each a Title-Case name; result names often state the whole claim ("Closed Subsets of Compact Sets are Compact"). Bold the defined term. List conditions as an enumerate with italic run-in labels (*Monotonicity*. …).

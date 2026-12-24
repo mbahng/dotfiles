@@ -1,6 +1,7 @@
 ---
 name: search-notes
-description: Find the definitions, theorems, and derivations in the user's personal notes (~/mbahng-com) that are relevant to what he's working on, from any repository. Use when the user asks "is this in my notes?", "where in my notes do I define/prove X?", "what do my notes say about X", "find the theorem I need for this", "what results from my notes apply here", "remind me of the derivation of X", or wants the math behind the current project mapped to his notes. Use it even for a quick lookup of one definition or theorem, since it reports the exact label and every note that covers it. Also use proactively inside other tasks when a result from the notes would justify or explain a step (cite it instead of re-deriving).
+description: >-
+  Find the definitions, theorems, and derivations in the user's personal notes (~/mbahng-com) that are relevant to what he's working on, from any repository. Use when the user asks "is this in my notes?", "where in my notes do I define/prove X?", "what do my notes say about X", "find the theorem I need for this", "what results from my notes apply here", "remind me of the derivation of X", or wants the math behind the current project mapped to his notes. Use it even for a quick lookup of one definition or theorem, since it reports the exact label and every note that covers it. Also use proactively inside other tasks when a result from the notes would justify or explain a step (cite it instead of re-deriving).
 ---
 
 # Search notes
@@ -16,27 +17,27 @@ The user's notes at `~/mbahng-com` are his personal Wikipedia: every subject lea
 
 ## 1. Work out what to look for
 
-- **A direct question** ("do my notes have Hoeffding?"): the search terms are the name, its synonyms, and the key objects (`Hoeffding`, `concentration`, `sub-Gaussian`, `bounded random variables`).
+- **A direct question** ("do my notes have Hoeffding?"): the search terms are the name, its synonyms, and the key objects (`Hoeffding`, `concentration`, `subgaussian`, `bounded random variables`).
 - **The current project** ("what from my notes is relevant here?"): read the project's entrypoints and the files the user is working in, and list the mathematical ingredients: models, losses, estimators, optimizers, inequalities, decompositions, algorithms, data structures. Read `README`/docs or the paper the repo implements if there is one. Turn each ingredient into search terms. Keep the list focused on what the code actually uses.
-- Think in the notes' vocabulary: they name results by their usual name or by the claim in Title Case ("Closed Subsets of Compact Sets are Compact"), and use the user's notation (see `notation.md`).
+- Think in the notes' vocabulary: they name results by their usual name or by the claim in Title Case ("Closed Subsets of Compact Sets are Compact"), and use the user's notation (see `~/.claude/skills/_shared/notes-style/notation.md`).
 
 ## 2. Search
 
 Run from anywhere; all paths are absolute.
 
 ```bash
-g() { grep -rn --include='*.tex' --exclude-dir=node_modules "$@" ~/mbahng-com; }   # works in zsh and bash
+ng() { grep -rn --include='*.tex' --exclude-dir=node_modules "$@" ~/mbahng-com; }   # not g: the user's zsh aliases g to git
 # named boxes whose title matches (case-insensitive), with file:line
-g -iE '\\begin\{(definition|theorem|lemma|corollary|proposition|example)\}\[[^]]*(hoeffding|concentration)[^]]*\]'
+ng -iE '\\begin\{(definition|theorem|lemma|corollary|proposition|example)\}\[[^]]*(hoeffding|concentration)[^]]*\]'
 # labels matching
-g 'label{\(def\|thm\|ex\):[^}]*hoeffding'
+ng 'label{\(def\|thm\|ex\):[^}]*hoeffding'
 # section headings, for where a topic is developed
-g -E '\\(sub)*section\{[^}]*[Cc]oncentration'
+ng -E '\\(sub)*section\{[^}]*[Cc]oncentration'
 # fallback: the term anywhere in the text (noisier)
-g -li 'sub-gaussian'
+ng -li 'subgaussian'
 ```
 
-- Try synonyms and both spellings (`Kullback-Leibler`/`KL divergence`, `ELBO`/`evidence lower bound`, `nondecreasing` won't appear: the notes say `increasing`).
+- Try synonyms and both spellings (`Kullback-Leibler`/`KL divergence`, `ELBO`/`evidence lower bound`, `nondecreasing` won't appear: the notes say `increasing`). Hyphenation varies too (the notes write `subgaussian`, not `sub-Gaussian`), so try with and without hyphens.
 - When a hit looks right, **read the box and its surroundings** (`sed -n '<line-5>,<line+40>p' <file>`) to confirm it's the same result under the same hypotheses, not a look-alike. Note the setting (finite vs general measure space, ℝⁿ vs Hilbert space, iid vs dependent).
 
 ## 3. Report

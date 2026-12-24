@@ -1,6 +1,7 @@
 ---
 name: explain
-description: Use when the user asks to explain, walk through, or build intuition for a mathematical concept, theorem, proof, derivation, statistical/ML method, algorithm, what a piece of code does, how a codebase subsystem fits together, what a change or diff does, or why something was designed the way it is, step by step. Triggers on "explain", "walk me through", "what does this code do", "how does this module/repo work", "why is it done this way", "why does this work", "derive", "how does X work", "intuition behind", even when the user doesn't say "explain". Read-only: not for writing new code or editing files the user wants changed.
+description: >-
+  Use when the user asks to explain, walk through, or build intuition for a mathematical concept, theorem, proof, derivation, statistical/ML method, algorithm, what a piece of code does, how a codebase subsystem fits together, what a change or diff does, or why something was designed the way it is, step by step. Triggers on "explain", "walk me through", "what does this code do", "how does this module/repo work", "why is it done this way", "why does this work", "derive", "how does X work", "intuition behind", even when the user doesn't say "explain". Read-only: not for writing new code or editing files the user wants changed.
 ---
 
 # Explain
@@ -42,16 +43,13 @@ When unsure, prefer the terminal for "what is X" questions and the file for "why
 
 ## 2. Voice (both modes)
 
-The full guide is [style-guide.md](../_shared/notes-style/style-guide.md); §8 covers voice. The core:
-- "we" plus "Let's", the occasional "you" for advice and "I" for opinions. Common connectives: "Therefore", "Note that", "That is,", "It turns out", "In other words".
-- Casual and candid, rigorous where it matters. **Bold** only for newly defined terms, *italic* for stress. Asides go in footnotes.
+The full guide is [style-guide.md](~/.claude/skills/_shared/notes-style/style-guide.md); §8 covers voice. The core:
 - Motivate before defining: start from the problem, a question, or a naive attempt that fails.
-- End on the last example, a "really just" reduction, or a forward pointer.
 
 ## Gotchas (both modes)
 
 - **The terminal doesn't render LaTeX.** In terminal answers, use Unicode math (∀, ∈, ≤, ∑, ‖x‖, x̂, ∂f/∂x) and inline code, not `$\sum_{i}$`. Use LaTeX (`$…$`, `$$…$$`) only in Markdown files.
-- **Use the user's notation for every formula**, in either mode: read [notation.md](../_shared/notes-style/notation.md) §0–1 plus the topic's section first.
+- **Use the user's notation for every formula**, in either mode: read [notation.md](~/.claude/skills/_shared/notes-style/notation.md) §0–1 plus the topic's section first.
 - **Never invent outputs, memory addresses, or citations.** If you couldn't run the code, say what it would print and why, and label it as reasoning, not observed output.
 - **Label inference.** Anything you didn't read in the source, the notes, the history, or a run (historical intent, "probably for performance", how a dependency behaves internally) gets flagged as inference, as does any uncertainty.
 - **Stay read-only.** Don't fix the bug you found while explaining or start related work; point it out and let the user decide.
