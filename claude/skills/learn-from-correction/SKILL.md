@@ -46,7 +46,7 @@ Avoid: narratives ("Earlier I made a mistake when…"), vague advice ("be more c
 
 ## 5. Put it where it will be read
 
-Pick the most specific place that will be loaded when the same situation comes up again. All of these live in `~/dotfiles` (resolve `~/.claude/...` symlinks to their source before editing).
+Pick the most specific place that will be loaded when the same situation comes up again. Global skills and references live in `~/dotfiles/claude/` (resolve `~/.claude/...` symlinks to their source before editing); the notes-only skills (`write-notes`, `clean-notes`, `audit-notes`) live in `~/mbahng-com/.claude/skills/`.
 
 | The mistake was about… | Write the lesson to |
 |---|---|

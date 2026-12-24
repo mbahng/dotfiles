@@ -275,7 +275,7 @@ In the terminal, keep the same symbols in Unicode: `f: E ⊂ ℝⁿ → ℝᵐ`,
 
 ## 10. LaTeX source conventions
 
-How the notes' `.tex` source is written, beyond symbol choice. Every notes skill follows these: `write-notes` writes to them, `clean-notes` enforces them (its script and findings refer to the item numbers below, so keep the numbering stable and append new items at the end).
+How the notes' `.tex` source is written, beyond symbol choice. Every notes skill follows these: `write-notes` writes to them, `clean-notes` enforces them (both in `~/mbahng-com/.claude/skills/`) (its script and findings refer to the item numbers below, so keep the numbering stable and append new items at the end).
 
 1. **Every box, figure and table has a label**, on the line after `\begin{...}[Title]`, or after the caption for figures and tables. `proof` and `solution` have none, since they belong to the box above.
 2. **Prefixes:** `def:`; `thm:` for theorem, lemma, corollary, proposition and axiom; `ex:` for example and exercise; `fig:`, `tab:`, `alg:`, `code:`, `qst:` (question), `heur:`. Any other custom box uses its environment name.
