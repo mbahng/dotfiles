@@ -5,7 +5,7 @@ Layout for a written explanation. Delete these comments. Keep only the sections 
 Box convention (stands in for the notes' tcolorboxes): a blockquote whose first line is the bold title.
 -->
 
-<Opening prose, 1–3 paragraphs: what we already know, what goes wrong or what we want, and the question this answers. If the user's notes cover a prerequisite, point to it: "Recall the definition of a σ-algebra (see `Math/Measure_Theory/sec/measures.tex`)." End with something like "This motivates the following definition.">
+<Opening prose, 1–3 paragraphs: what we already know, what goes wrong or what we want, and the question this answers. If the user's notes cover a prerequisite, point to it: "Recall the definition of a σ-algebra (see `<Subject>/<Note>/sec/<file>.tex`)." End with something like "This motivates the following definition.">
 
 > **Definition 1 (<Title Case Name>).** Let … We say that … is **<term>** if it satisfies the following.
 > 1. *<Label>*. …

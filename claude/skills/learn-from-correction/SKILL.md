@@ -40,7 +40,7 @@ A good lesson is a rule future-you can act on at the moment the mistake would ha
 
 Examples:
 - **Before using `sed -i` on macOS, write `sed -i ''`.** BSD sed treats the next argument as the backup suffix.
-- **Cite the notes' label exactly as written; grep for it rather than guessing kebab-case.** Some labels are snake_case (`def:gradient_descent`).
+- **Cite the notes' label exactly as written; grep for it rather than guessing kebab-case.** Some labels are snake_case (`def:<words_with_underscores>`).
 - **When a theorem in the notes assumes σ-finiteness, keep that hypothesis in the explanation.** Tonelli was applied to a non-σ-finite measure.
 
 Avoid: narratives ("Earlier I made a mistake when…"), vague advice ("be more careful with notation"), and rules so narrow they'll never fire again.

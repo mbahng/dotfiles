@@ -84,7 +84,8 @@ It runs each query through `claude -p` with the real installed skills (from the 
 
 ## Gotchas
 
-- **Take every example in a skill from the real data, and grep for it before writing it down.** Examples get copied verbatim: an invented path (`Statistics/Concentration/sec/bounded.tex`) and a guessed spelling (`sub-gaussian`; the notes write `subgaussian`) both slipped into `search-notes`. Line numbers in examples drift as files change, so recheck them when revising a skill.
+- **Never hardcode references into the user's notes** (a theorem's file, line number, or label, or which notes contain a result). They change as he edits and relabels the notes. Show the format with placeholders (`<Subject>/<Note>/sec/<file>.tex:<line>`, `thm:<label>`) and have the skill look the real value up at run time. The validator warns on these.
+- **Take every other example from the real data, and grep for it before writing it down.** Examples get copied verbatim: a guessed spelling (`sub-gaussian`; the notes write `subgaussian`) slipped into `search-notes`.
 - **Unquoted descriptions with `: ` are invalid YAML.** Claude Code tolerates them but spec parsers don't; always use the `>-` block scalar.
 - **skill-creator's `run_eval.py` under-reports triggering here:** it registers a temporary copy of the skill while the real one stays installed, and it counts only the first tool call. Use `scripts/trigger_test.py` instead.
 - **Simple one-step requests may not trigger any skill,** because Claude handles them directly; that's fine unless the skill adds something the direct answer misses (citation format, a safety check), in which case say so in the description.

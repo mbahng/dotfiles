@@ -279,7 +279,7 @@ How the notes' `.tex` source is written, beyond symbol choice. Every notes skill
 
 1. **Every box, figure and table has a label**, on the line after `\begin{...}[Title]`, or after the caption for figures and tables. `proof` and `solution` have none, since they belong to the box above.
 2. **Prefixes:** `def:`; `thm:` for theorem, lemma, corollary, proposition and axiom; `ex:` for example and exercise; `fig:`, `tab:`, `alg:`, `code:`, `qst:` (question), `heur:`. Any other custom box uses its environment name.
-3. **Labels are kebab-case** and come from the title: `thm:dominated-convergence-theorem`. A repeated name gets `-2`.
+3. **Labels are kebab-case** and come from the title: `\begin{theorem}[Some Named Result]` gets `thm:some-named-result`. A repeated name gets `-2`.
 4. **References are `\hyperref[label]{words}`**, where the words say what the target is. No `\ref`, `\eqref`, or typed numbers.
 5. **Point to the named box, not to an equation.** Link an equation only if no box states the fact, and still in words.
 6. **Indentation doesn't mix tabs and spaces.** Mixed files become 2 spaces. Files that only use tabs are left alone. Trailing spaces at the end of a line don't matter: never strip, flag or report them.
@@ -289,6 +289,6 @@ How the notes' `.tex` source is written, beyond symbol choice. Every notes skill
 10. **"Increasing" allows equality** ($x < y \implies f(x) \leq f(y)$), and so does "decreasing". Never write "nondecreasing", "nonincreasing" or "weakly increasing". When equality is ruled out, write "strictly increasing" or "strictly decreasing". The same goes for sequences and for labels.
 11. **Delimiters are sized by hand:** `\big(`, `\Big(`, `\bigg(`, growing outward, and the same for brackets, braces and bars. Never write `\left(`, `\right)` or `\middle|`. If a line you are editing has them, replace the pair with the smallest size that covers its contents.
 12. **Use the note's own environments and macros.** Each note's `paper.tex` preamble defines its boxes (`definition`, `theorem`, `lemma`, `example`, `exercise`, `question`, `code`, `proof`, `solution`, …), macros and `\DeclareMathOperator`s. Use only what exists; to add an operator, copy the `\DeclareMathOperator` line another note uses.
-13. **Cross-note links use the `\externaldocument` prefix:** `\hyperref[lin-def:linear-combination]{linear combination}` for a label in the note declared as `\externaldocument[lin-]{../Linear_Algebra/paper}[https://mbahng.com/Math/Linear_Algebra/paper.pdf]`. If the prefix isn't declared, add a line in the same format as the existing ones.
+13. **Cross-note links use the `\externaldocument` prefix:** a label `def:<label>` in the note declared as `\externaldocument[<prefix>-]{../<Other_Note>/paper}[https://mbahng.com/<Subject>/<Other_Note>/paper.pdf]` is linked as `\hyperref[<prefix>-def:<label>]{<words>}`. If the prefix isn't declared, add a line in the same format as the note's existing ones.
 14. **Link at first use** in each box or paragraph, with words that read correctly when printed without links. Never define something a second time when another box (in any note) already defines it; link it.
 15. **Layout:** the body of a `\section`/`\subsection` is indented 2 spaces, and nested environments add 2 more. One paragraph per line; never hard-wrap. Displays use `equation` / `align`.

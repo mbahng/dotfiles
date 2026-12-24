@@ -26,6 +26,35 @@ ALLOWED = {'name', 'description', 'license', 'compatibility', 'metadata', 'allow
 NAME_RE = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
 LINK_RE = re.compile(r'\[[^\]]*\]\(([^)\s]+)\)')
 SHARED = HOME / 'dotfiles/claude/skills/_shared'
+NOTES = HOME / 'mbahng-com'
+NOTE_PATH_RE = re.compile(r'\b([A-Z][A-Za-z_]+/[A-Za-z_]+/sec/[A-Za-z_]+\.tex)(:\d+)?')
+LABEL_RE = re.compile(r'\b(?:[a-z]+-)?((?:def|thm|ex|fig|tab|alg|code|qst|heur):[a-z0-9][a-z0-9_-]*[a-z0-9])')
+_labels = None
+
+
+def note_labels():
+  """Every \\label{...} in the user's notes (empty if the notes aren't on this machine)."""
+  global _labels
+  if _labels is None:
+    _labels = set()
+    if NOTES.is_dir():
+      for t in NOTES.rglob('*.tex'):
+        if 'node_modules' not in t.parts:
+          _labels |= set(re.findall(r'\\label\{([^}]+)\}', t.read_text(errors='replace')))
+  return _labels
+
+
+def hardcoded_note_refs(md: Path):
+  """Warnings for references into the notes that will go stale: real .tex paths (with or without a line) and real labels."""
+  out = []
+  for i, line in enumerate(md.read_text(errors='replace').splitlines(), 1):
+    for m in NOTE_PATH_RE.finditer(line):
+      if (NOTES / m.group(1)).exists():
+        out.append(f'{md.name}:{i} hardcodes a note path `{m.group(0)}`; use a placeholder like <Subject>/<Note>/sec/<file>.tex:<line> and look it up at run time')
+    for m in LABEL_RE.finditer(line):
+      if m.group(1) in note_labels():
+        out.append(f'{md.name}:{i} hardcodes the real label `{m.group(0)}`; use a placeholder like thm:<label>')
+  return out
 
 
 def check(skill: Path):
@@ -114,6 +143,9 @@ def check(skill: Path):
         if prompts:
           warnings.append(f'{s.relative_to(skill)} calls input(); scripts must not prompt interactively')
 
+  for md in sorted(skill.rglob('*.md')):
+    warnings += hardcoded_note_refs(md)
+
   if not re.search(r'^#+\s*Gotchas', body, re.M | re.I):
     warnings.append('no "Gotchas" section; it is usually the highest-value part of a skill')
 
@@ -133,6 +165,8 @@ def main():
     print('Error: give at least one SKILL_DIR, or --all.', file=sys.stderr)
     sys.exit(2)
   results = [check(d.expanduser()) for d in dirs]
+  if a.all and SHARED.is_dir():
+    results.append({'skill': str(SHARED), 'errors': [], 'warnings': [w for md in sorted(SHARED.rglob('*.md')) for w in hardcoded_note_refs(md)]})
   for r in results:
     print(json.dumps(r))
   n_err = sum(len(r['errors']) for r in results)

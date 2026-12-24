@@ -45,7 +45,7 @@ ng -li 'subgaussian'
 Concise, grouped by topic, most relevant first. For each result:
 
 ```
-- Fubini's Theorem: Math/Measure_Theory/sec/product_measures.tex:162 (thm:fubinis-theorem). Swapping the order of integration; used in `loss.py:88` where the expected loss is computed as an iterated sum.
+- <Box title>: <Subject>/<Note>/sec/<file>.tex:<line> (<label>). <Why it's relevant>; used in `<code file>:<line>` <for what>.
 ```
 
 - Name, `file:line`, label, and one line on why it's relevant (which part of the project or question it matches). For project-wide searches, map each result to the code location that uses it.
@@ -57,7 +57,7 @@ Concise, grouped by topic, most relevant first. For each result:
 ## Gotchas
 
 - **Cite exactly what's there.** Copy the label and title from the file; never guess a label from the name.
-- **The same result can live in several notes** (e.g. Hoeffding's lemma is in both `Probability_Theory` and `Concentration_of_Measure`). List each, and say which one has the fuller derivation or the more general setting; per notation.md §0, the newer, more polished notes are usually the better reference.
+- **The same result can live in several notes** (a basic version in an introductory note and a sharper one in a specialized note). List each, and say which one has the fuller derivation or the more general setting; per notation.md §0, the newer, more polished notes are usually the better reference.
 - **Notes vary in polish.** Older notes may have rough or incomplete proofs (an empty proof, "Trivial."). If the box you're citing has one, say so, so the user doesn't go looking for a derivation that isn't written.
 - **Transcribed textbook exercises** (Rudin, Munkres, Durrett, Folland) live alongside the user's own text; prefer the user's own boxes over exercise statements when both match.
 - **If `~/mbahng-com` doesn't exist** on this machine (e.g. a remote host), say so and stop; don't search elsewhere.
