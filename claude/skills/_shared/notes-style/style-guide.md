@@ -112,6 +112,7 @@ Hand-off phrases: "This motivates the following definition.", "This leads to our
 - **Commentary after the listing**, as a numbered enumerate with one item per line range, step, or variant. Comments inside the code narrate state changes (`# Points to same address` … `# Now it doesn't`) rather than restating syntax.
 - **Build implementations incrementally**, with short connecting sentences: "With this idea, let's start implementing… Then we'll have some helper functions…".
 - **For a step-by-step execution**, trace the state (variables, stack, data structure) after each step, as a list or a small table.
+- **For a subsystem or multi-module flow**, draw a small ASCII diagram of the components and what passes between them (works in both the terminal and Markdown), then walk it one component at a time, adding one concept per step rather than presenting the whole flow at once.
 - **End with the "really just" reduction**: what the code amounts to in one sentence.
 
 ## 8. Voice and language

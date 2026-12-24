@@ -1,11 +1,12 @@
 # Notation: exactly what the user writes
 
-Measured over the user's notes in `~/mbahng-com/` (Dec 2026) with grep counts; "not" lists the variants the notes avoid. Read §0–1 always, then the section(s) for the topic. When a topic isn't covered here, grep the relevant subject folder for how the object is introduced (`\begin{definition}` blocks) before choosing a symbol.
+Measured over the user's notes in `~/mbahng-com/` (Dec 2026) with grep counts; "not" lists the variants the notes avoid. Read §0–1 always, then the section(s) for the topic, and §10 whenever you write or edit the notes' `.tex` source. When a topic isn't covered here, grep the relevant subject folder for how the object is introduced (`\begin{definition}` blocks) before choosing a symbol.
 
 ## 0. Conflict rules
 
 - **Prefer the newest, polished style.** Newest are Measure_Theory, Probability_Theory, Learning_Theory, Decision_Theory, Frequentist_Inference, Causal_Inference, Optimization, Multivariate `higher_order_derivatives.tex`, and Linear_Algebra tensors. Older and rougher are Set_Theory, Number_Theory, Differential_Geometry, the ODE notes, the DSA notes, and the old ML files (MLP, RNN, VAE, LinReg, LinClass, Bayesian).
 - **Some conventions depend on the subject.** Follow the section for the topic: indicator, set-builder separator, ⊂ vs ⊆, bold vectors, and Σ vs 𝒜 all vary.
+- **Writing into an existing note: match that note.** If the note is internally consistent and differs from this file (e.g. an older note), follow the note so it stays consistent, and mention the difference to the user. The newest-style rule above is for explanations, new notes, and notes that are inconsistent.
 - **Never copy notation from transcribed textbook exercises** (Rudin, Munkres, Durrett, Folland). Those carry `P(…)`, `\Rightarrow`, `\{x_n\}`, `\mathcal{T}`, bold vectors and so on that the user's own text doesn't use.
 
 ## 1. Universal conventions (all subjects)
@@ -14,7 +15,8 @@ Measured over the user's notes in `~/mbahng-com/` (Dec 2026) with grep counts; "
 |---|---|---|---|
 | definition by formula | `\coloneqq` | `:=`, `\triangleq`, `\equiv` | ≈900 uses vs 3. Chained: `\iota(v,w) \coloneqq v \otimes w \coloneqq [(v,w)]` |
 | subset | `\subset` (means ⊆) | `\subseteq` (except where noted) | Proper: `\subsetneq`. Superset `\supset`. Exceptions: new stats/learning theory and CT use `\subseteq` |
-| implication | `\implies`, `\iff` | `\Rightarrow` (reserved: natural transformations, grammar derivations) | Used inline in prose chains: `x \not\in A \implies x \in X \setminus A` |
+| implication | `\implies`, `\iff` | `\Rightarrow` (reserved: proof direction labels, natural transformations, grammar derivations) | Used inline in prose chains: `x \not\in A \implies x \in X \setminus A` |
+| proof direction label | `$(\Rightarrow)$`, `$(\Leftarrow)$`; `(i) $\Rightarrow$ (ii)` between listed statements | `$(\rightarrow)$`, `$(\implies)$`, `($\Rightarrow$)` | Only labels which half of a proof follows. Older notes use `\rightarrow` |
 | function signature | `f: X \to Y` (plain colon, no space before) | `f \colon X \to Y`, `f : X` | `\rightarrow` only in older files. The domain inclusion can go inline: `f: E \subset \mathbb{R}^n \to \mathbb{R}^m` |
 | map with rule | `f: X \to Y, \quad f(x) \coloneqq \ldots` or `x \mapsto \ldots` | `\longmapsto` | `\quad` or `\qquad` between the signature and the rule |
 | preimage, image | `f^{-1} (B)` (space before the paren is common), `f(A)` | | Restriction `f|_{A}` (never `\restriction`) |
@@ -31,7 +33,7 @@ Measured over the user's notes in `~/mbahng-com/` (Dec 2026) with grep counts; "
 | primes | `x^\prime`, `f^{\prime\prime}` | `x'` | |
 | optimizer | `x^\ast`, `\theta^\ast` | `x^*` | `^\ast` everywhere (outer measure `\mu^\ast`, dual `X^\ast`) |
 | ellipsis | `\ldots`, even between operators (`x_0 \leq x_1 \leq \ldots`) | `\dots` | `\cdots` inside matrices and long operator chains |
-| delimiters | manual `\big( \big)`, `\bigg(`, growing outward | `\left( \right)` | `\ell\big(h(x), y\big)`, `\mu \bigg( \bigsqcup_k A_k \bigg)` |
+| delimiters | **sized by hand**: `\big( \big)`, `\Big( \Big)`, `\bigg( \bigg)`, growing outward; same for `[`, `\{`, `|` | **never** `\left( \right)`, `\left[`, `\left\{`, `\left|`, `\middle|` | `\ell\big(h(x), y\big)`, `\mu \bigg( \bigsqcup_k A_k \bigg)` |
 | operator arguments | braces habit: `\sin{t}`, `\log{x}`, `\det{(A - tI)}`, `\sup{E}`, `\dim{V}` | | Definition boxes also use parens: `\ker(f)` |
 | text in math | `\text{ for all } x \in E`, `\text{ if }`, `\text{ s.t. }`, `\text{ a.e.}` (spaces inside) | `\forall` in displays | Inline quantifiers: "$\forall \epsilon > 0$, $\exists N \in \mathbb{N}$ s.t." then a display |
 | prose abbreviations | s.t., i.e., e.g., iff, WLOG, w.r.t., a.e., a.s. | | |
@@ -149,7 +151,7 @@ Measured over the user's notes in `~/mbahng-com/` (Dec 2026) with grep counts; "
 | a.e. | prose "a.e." after the math; `\text{ a.e.}` in displays; `$\mu$-a.e.` | |
 | abs. continuity, RN | `\mu \ll \nu`, `\mu \perp \nu`; `\nu(E) = \int_E f \, d\mu`, inline `d\nu / d\mu` | |
 | L^p | `L^1(\mu)`, `L^p(\mu)`, `\|f\|_p`; probability `L^p_{\mathcal{F}}(\Omega)` | `\mathcal{L}^p` |
-| probability space | `(\Omega, \mathcal{F}, \mathbb{P})`; outcomes `\omega \in \Omega`, events `A \in \mathcal{F}`; sub-σ-algebra `\mathcal{G} \subset \mathcal{F}` | `P`, `\mathbf{P}` (except Information Theory) |
+| probability space | `(\Omega, \mathcal{F}, \mathbb{P})`; outcomes `\omega \in \Omega`, events `A \in \mathcal{F}`; sub-σ-algebra `\mathcal{G} \subset \mathcal{F}` | `P`, `\mathbf{P}`. In the notes' LaTeX source, type `\P` (each probability note has `\renewcommand{\P}{\mathbb{P}}`); a second measure is `\mathbb{Q}` |
 | probability | `\mathbb{P}(A)` (parens), `\mathbb{P}(A \mid B) = \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)}`, `\mathbb{P}(X \in B)`, `\{X > t\}` | `\Pr`, `\mathbb{P}[\cdot]` |
 | random variable | `X: (\Omega, \mathcal{F}, \mathbb{P}) \to \mathbb{R}`; letters `X, Y, Z`; preimage `X^{-1}(B) = \{\omega \in \Omega \mid X(\omega) \in B\}` | |
 | law | `\mathbb{P}_X \coloneqq \mathbb{P} \circ X^{-1}` ("probability law of X"), joint `\mathbb{P}_{X, Y}` | `\mu_X`, `X_\# \mathbb{P}` |
@@ -160,6 +162,7 @@ Measured over the user's notes in `~/mbahng-com/` (Dec 2026) with grep counts; "
 | sample mean, sums | `\overline{X}_n`, `S_n = X_1 + \ldots + X_n` | `\bar{X}` |
 | convergence | `\xrightarrow{a.s.}`, `\xrightarrow{i.p.}`, `\xrightarrow{d}`; MT: "$f_n \to f$ in measure" | `\xrightarrow{p}`, `\Rightarrow` |
 | a.s. | "a.s.", `\text{ a.s.}`, `\mathbb{P}\text{-a.s.}` | |
+| monotone | "increasing" and "decreasing" allow equality; "strictly increasing" when it is ruled out | "nondecreasing", "nonincreasing", "weakly increasing" |
 | monotone limits, min/max | `A_n \uparrow A`, `\downarrow`; `s \wedge t`, `s \vee t` | |
 | processes | `\{X_t\}_{t \in T}` in definitions, `(X_t)_{t \in T}` later; state space `(S, \mathcal{S})` | |
 | filtration | `\mathscr{F} = \{\mathcal{F}_t\}_{t \in T}` (script family, calligraphic members); filtered space `(\Omega, \mathcal{F}, \mathscr{F}, \mathbb{P})`; natural `\mathcal{F}_t = \sigma(X_s : s \leq t)`; adapted = "$X_t$ is $\mathcal{F}_t$-measurable" | |
@@ -269,3 +272,23 @@ The user's macros don't exist in Markdown renderers (KaTeX/MathJax) or in the te
 | `\AND(a,b)` | `\operatorname{AND}(a, b)` | AND(a, b) |
 
 In the terminal, keep the same symbols in Unicode: `f: E ⊂ ℝⁿ → ℝᵐ`, `(X, Σ, μ)`, `(Ω, 𝓕, ℙ)`, `𝔼[X ∣ 𝒢]`, `(X, 𝒯)`, `G ≃ H`, `X ≅ Y`, `‖x‖`, `f′(x)`, `x*`, `A ⊂ B` (meaning ⊆).
+
+## 10. LaTeX source conventions
+
+How the notes' `.tex` source is written, beyond symbol choice. Every notes skill follows these: `write-notes` writes to them, `clean-notes` enforces them (its script and findings refer to the item numbers below, so keep the numbering stable and append new items at the end).
+
+1. **Every box, figure and table has a label**, on the line after `\begin{...}[Title]`, or after the caption for figures and tables. `proof` and `solution` have none, since they belong to the box above.
+2. **Prefixes:** `def:`; `thm:` for theorem, lemma, corollary, proposition and axiom; `ex:` for example and exercise; `fig:`, `tab:`, `alg:`, `code:`, `qst:` (question), `heur:`. Any other custom box uses its environment name.
+3. **Labels are kebab-case** and come from the title: `thm:dominated-convergence-theorem`. A repeated name gets `-2`.
+4. **References are `\hyperref[label]{words}`**, where the words say what the target is. No `\ref`, `\eqref`, or typed numbers.
+5. **Point to the named box, not to an equation.** Link an equation only if no box states the fact, and still in words.
+6. **Indentation doesn't mix tabs and spaces.** Mixed files become 2 spaces. Files that only use tabs are left alone. Trailing spaces at the end of a line don't matter: never strip, flag or report them.
+7. **Quotes are ` ``...'' `**, never `"..."`, outside code, TikZ and tikz-cd.
+8. **Proof directions are `$(\Rightarrow)$` and `$(\Leftarrow)$`**, and `(i) $\Rightarrow$ (ii)` between listed statements. Not `\rightarrow`, `\implies`, or `($\Rightarrow$)`. This is only for direction labels: functions keep `\to`, and implications inside a sentence keep `\implies`.
+9. **Operators use their macro:** `\Var`, `\Cov`, `\Corr`, `\Tr`, `\argmin`, `\argmax`, `\rank`, `\Span`, `\im`, `\ker`, `\det`, `\dim`, not `\mathrm{Var}`, `\operatorname{Var}` or `\text{Var}`. Expectation is `\mathbb{E}`. A probability measure is `\P`, not `\mathbb{P}` or `\mathbf{P}`, with `\renewcommand{\P}{\mathbb{P}}` in the preamble (`\P` is LaTeX's ¶ otherwise); a second measure is `\mathbb{Q}`. Keep `\mathbb{P}` for projective space and the primes, and `\mathbf{P}` for matrices and the complexity class. The script doesn't convert these.
+10. **"Increasing" allows equality** ($x < y \implies f(x) \leq f(y)$), and so does "decreasing". Never write "nondecreasing", "nonincreasing" or "weakly increasing". When equality is ruled out, write "strictly increasing" or "strictly decreasing". The same goes for sequences and for labels.
+11. **Delimiters are sized by hand:** `\big(`, `\Big(`, `\bigg(`, growing outward, and the same for brackets, braces and bars. Never write `\left(`, `\right)` or `\middle|`. If a line you are editing has them, replace the pair with the smallest size that covers its contents.
+12. **Use the note's own environments and macros.** Each note's `paper.tex` preamble defines its boxes (`definition`, `theorem`, `lemma`, `example`, `exercise`, `question`, `code`, `proof`, `solution`, …), macros and `\DeclareMathOperator`s. Use only what exists; to add an operator, copy the `\DeclareMathOperator` line another note uses.
+13. **Cross-note links use the `\externaldocument` prefix:** `\hyperref[lin-def:linear-combination]{linear combination}` for a label in the note declared as `\externaldocument[lin-]{../Linear_Algebra/paper}[https://mbahng.com/Math/Linear_Algebra/paper.pdf]`. If the prefix isn't declared, add a line in the same format as the existing ones.
+14. **Link at first use** in each box or paragraph, with words that read correctly when printed without links. Never define something a second time when another box (in any note) already defines it; link it.
+15. **Layout:** the body of a `\section`/`\subsection` is indented 2 spaces, and nested environments add 2 more. One paragraph per line; never hard-wrap. Displays use `equation` / `align`.

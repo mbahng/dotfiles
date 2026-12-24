@@ -31,19 +31,6 @@ Box convention (stands in for the notes' tcolorboxes): a blockquote whose first 
 
 > **Example 4 (<Hypothesis X Is Necessary>).** <Counterexample when a hypothesis is dropped.> So we *need* X.
 
-<!-- For code walkthroughs, use this instead of / alongside the math boxes: -->
-
-**Code**
-```python
-x = [1, 2, 3]
-y = x
-y.append(4)
-print(x)  # [1, 2, 3, 4]
-```
-
-1. In line 2, `y` is bound to the same list object as `x`; nothing is copied.
-2. So `append` mutates the one shared object, and `x` sees the change.
-
-<"Really just" reduction in one sentence. End on the last example or a forward pointer; no summary section.>
+<End on the last example, a "really just" reduction, or a forward pointer; no summary section.>
 
 [^1]: <Aside, caveat, alternative convention, or source.>
