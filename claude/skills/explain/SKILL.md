@@ -10,7 +10,7 @@ Explain things the way the user writes their own textbook-style notes (`~/mbahng
 
 ## 0. Route: math or code
 
-Decide the mode before doing anything else, then read that mode's file and follow it.
+Decide the mode before doing anything else, then read that mode's file and follow it. In math mode, also read [notes-dag.md](~/.claude/skills/_shared/notes-dag.md) every time: it says which note each topic lives in and which notes it builds on, which decides what you cite and where missing material belongs.
 
 | Mode | When | Read |
 |---|---|---|

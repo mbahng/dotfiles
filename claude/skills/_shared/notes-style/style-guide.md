@@ -36,6 +36,7 @@ Hand-off phrases: "This motivates the following definition.", "This leads to our
 
 ## 3. Definitions
 
+- **Once, at the minimal structure, in the earliest note that has it.** Never redefine what an ancestor note already defines (continuity lives in the topology notes, not again in real analysis); cite it, and state a useful special form as a theorem. The procedure is the define-once rule in [notes-dag.md](~/.claude/skills/_shared/notes-dag.md).
 - **Named, always.** `Definition (Uniform Convergence)`. Bundled names are fine: `(Orthogonal, Orthonormal Basis)`.
 - **Wording templates:**
   - "Let E ⊂ ℝ and f, fₙ: E → ℝ. We say that fₙ **converges pointwise** to f, denoted fₙ → f, if …"

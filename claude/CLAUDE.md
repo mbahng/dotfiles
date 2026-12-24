@@ -28,6 +28,8 @@ My notation and writing style are documented in `~/dotfiles/claude/skills/_share
 - `notation.md`: the exact symbols I use, by subject (§0–1 always, then the topic's section), how to render them in Markdown and the terminal (§9), and the LaTeX source conventions for my notes (§10).
 - `style-guide.md`: how I structure and voice explanations (motivation before definitions, named results, justified steps, examples and counterexamples).
 
+Which of my notes builds on which is in `~/dotfiles/claude/skills/_shared/notes-dag.md`. Read it before citing, linking, or placing material across notes: a note may cite only its ancestors, never forward.
+
 # Corrections
 
 Whenever the user corrects you, or you notice an earlier claim or change of yours was wrong, use the `learn-from-correction` skill after fixing it, so the lesson is recorded. This includes mistakes surfaced by your own checks (a validator, a test, a review subagent, a re-read) while you're busy with something else: fixing them quietly records nothing.

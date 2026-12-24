@@ -56,7 +56,7 @@ Everything here is symlinked into `~/.claude` on both machines and loads in ever
 | `ME.md` | (imported) | Who Muchang is, what he knows at which level, tools, and how he wants answers |
 | `LESSONS.md` | (imported) | Rules learned from past corrections, maintained by `learn-from-correction` |
 | `settings.json` | `~/.claude/settings.json` | Shared by both OSes; the sound hooks branch on `uname` (`afplay` on macOS, `paplay` on Linux). Keep it OS-agnostic rather than forking it per branch. |
-| `skills/` | `~/.claude/skills` | Global skills: `explain`, `search-notes`, `read-paper`, `debug`, `remote`, `commit`, `learn-from-correction`, `skill-builder` (creates and audits skills; validator and trigger test in its `scripts/`), `init-session`. `skills/_shared/notes-style/` holds `notation.md` and `style-guide.md`, the user's notation and style for any math, in any repo (no `SKILL.md`, so it isn't a skill). The notes-only skills (`write-notes`, `clean-notes`, `audit-notes`) live in the notes repo at `~/mbahng-com/.claude/skills/`.  |
+| `skills/` | `~/.claude/skills` | Global skills: `explain`, `search-notes`, `read-paper`, `debug`, `remote`, `commit`, `learn-from-correction`, `skill-builder` (creates and audits skills; validator and trigger test in its `scripts/`), `init-session`. `skills/_shared/notes-style/` holds `notation.md` and `style-guide.md`, the user's notation and style for any math, in any repo, and `skills/_shared/notes-dag.md` says which notes may cite which (neither has a `SKILL.md`, so they aren't skills). The notes-only skills (`write-notes`, `clean-notes`, `audit-notes`) live in the notes repo at `~/mbahng-com/.claude/skills/`.  |
 
 ## Conventions
 
