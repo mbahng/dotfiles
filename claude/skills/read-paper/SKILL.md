@@ -11,7 +11,7 @@ Reading a paper well means figuring out what it assumes (usually already in his 
 ## 1. Get the paper
 
 - **Check his paper library first:** `~/mbahng-com/Research/<subject>/<year><firstauthor>_<slug>/` holds the PDF and a short `.md` (an Obsidian-style `[[...pdf]]` link plus `#tags`). Search with `find ~/mbahng-com/Research -iname '*<author or keyword>*'`. If the paper is there, read that PDF.
-- **arXiv ID or link:** fetch the abstract page for metadata and the PDF (or the HTML version) for content. **Local PDF:** read it directly (with the `anthropic-skills:pdf` skill if extraction is messy). **A repo that implements a paper:** find the citation in the README or docs, then fetch it.
+- **arXiv ID or link:** fetch the abstract page for metadata and the PDF (or the HTML version) for content. **Local PDF:** read it directly with the Read tool (use its `pages` range for long PDFs); if formulas come out garbled, try `pdftotext -layout` (installed on the Mac via Homebrew, not on `arch`). **A repo that implements a paper:** find the citation in the README or docs, then fetch it.
 - Note the title, authors, venue and year, and the version (arXiv v1 vs camera-ready can differ).
 
 ## 2. First pass: what is it?

@@ -1,7 +1,7 @@
 ---
 name: skill-builder
 description: >-
-  Create a new skill or revise, audit, or fix an existing one in Muchang's setup (global skills in ~/dotfiles/claude/skills, or a repo's .claude/skills such as ~/mbahng-com), following the Agent Skills spec and best practices: grounded content, a description that triggers reliably, progressive disclosure, gotchas, and agent-friendly scripts, then validate it and trigger-test it. Use when the user asks to make, add, build, write, rename, improve, or audit a skill, turn a workflow from the conversation into a skill, or fix a skill that doesn't trigger or misbehaves. Prefer this over the generic skill-creator for his own skills.
+  Create a new skill or revise, audit, or fix an existing one in Muchang's setup (global skills in ~/dotfiles/claude/skills, or a repo's .claude/skills such as ~/mbahng-com), following the Agent Skills spec and best practices: grounded content, a description that triggers reliably, progressive disclosure, gotchas, and agent-friendly scripts, then validate it and trigger-test it. Use when the user asks to make, add, build, write, rename, improve, or audit a skill, turn a workflow from the conversation into a skill, or fix a skill that doesn't trigger or misbehaves.
 ---
 
 # Skill builder
@@ -28,7 +28,7 @@ Progress:
   | Any repo | `~/dotfiles/claude/skills/<name>/` (symlinked as `~/.claude/skills`) | `/commit` in `~/dotfiles` (routes to `main`) |
   | One repo only | `<repo>/.claude/skills/<name>/` (e.g. `~/mbahng-com/.claude/skills/`) | that repo's commit flow (`~/mbahng-com`: pull --rebase, then push) |
 
-  Never put skills in `~/dotfiles/claude/skills/synced/` (overwritten by Anthropic's sync). Shared reference material used by several skills goes in `~/dotfiles/claude/skills/_shared/` and is linked with an absolute `~/.claude/skills/_shared/...` path.
+  Never put skills in `~/dotfiles/claude/skills/synced/` or `.trash/` (Claude Code manages both; account-skill sync is turned off in `settings.json`). Shared reference material used by several skills goes in `~/dotfiles/claude/skills/_shared/` and is linked with an absolute `~/.claude/skills/_shared/...` path.
 
 ## 2. Gather real material
 
@@ -87,7 +87,6 @@ It runs each query through `claude -p` with the real installed skills (from the 
 - **Never hardcode references into the user's notes** (a theorem's file, line number, or label, or which notes contain a result). They change as he edits and relabels the notes. Show the format with placeholders (`<Subject>/<Note>/sec/<file>.tex:<line>`, `thm:<label>`) and have the skill look the real value up at run time. The validator warns on these.
 - **Take every other example from the real data, and grep for it before writing it down.** Examples get copied verbatim: a guessed spelling (`sub-gaussian`; the notes write `subgaussian`) slipped into `search-notes`.
 - **Unquoted descriptions with `: ` are invalid YAML.** Claude Code tolerates them but spec parsers don't; always use the `>-` block scalar.
-- **skill-creator's `run_eval.py` under-reports triggering here:** it registers a temporary copy of the skill while the real one stays installed, and it counts only the first tool call. Use `scripts/trigger_test.py` instead.
 - **Simple one-step requests may not trigger any skill,** because Claude handles them directly; that's fine unless the skill adds something the direct answer misses (citation format, a safety check), in which case say so in the description.
 - **Trigger-test sessions are real sessions.** Without `--no-session-persistence` they save transcripts to `~/.claude/projects/` (and show up in `/resume` for that repo), and a run that acts on a prompt like "remember that" can write memory or edit files. `trigger_test.py` disables persistence and denies file-writing tools; keep it that way, and keep queries from naming real destructive actions.
 - **Project skills load only from that repo's working directory.** Test them with `cwd` set to the repo.

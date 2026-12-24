@@ -56,7 +56,7 @@ Everything here is symlinked into `~/.claude` on both machines and loads in ever
 | `ME.md` | (imported) | Who Muchang is, what he knows at which level, tools, and how he wants answers |
 | `LESSONS.md` | (imported) | Rules learned from past corrections, maintained by `learn-from-correction` |
 | `settings.json` | `~/.claude/settings.json` | Shared by both OSes; the sound hooks branch on `uname` (`afplay` on macOS, `paplay` on Linux). Keep it OS-agnostic rather than forking it per branch. |
-| `skills/` | `~/.claude/skills` | Global skills: `explain`, `search-notes`, `read-paper`, `debug`, `remote`, `commit`, `learn-from-correction`, `skill-builder` (creates and audits skills; validator and trigger test in its `scripts/`), `init-session`. `skills/_shared/notes-style/` holds `notation.md` and `style-guide.md`, the user's notation and style for any math, in any repo (no `SKILL.md`, so it isn't a skill). The notes-only skills (`write-notes`, `clean-notes`, `audit-notes`) live in the notes repo at `~/mbahng-com/.claude/skills/`. `skills/synced/` mirrors Anthropic's bundled skills (see Gotchas). |
+| `skills/` | `~/.claude/skills` | Global skills: `explain`, `search-notes`, `read-paper`, `debug`, `remote`, `commit`, `learn-from-correction`, `skill-builder` (creates and audits skills; validator and trigger test in its `scripts/`), `init-session`. `skills/_shared/notes-style/` holds `notation.md` and `style-guide.md`, the user's notation and style for any math, in any repo (no `SKILL.md`, so it isn't a skill). The notes-only skills (`write-notes`, `clean-notes`, `audit-notes`) live in the notes repo at `~/mbahng-com/.claude/skills/`.  |
 
 ## Conventions
 
@@ -67,7 +67,7 @@ Everything here is symlinked into `~/.claude` on both machines and loads in ever
 
 - **`@` imports in `claude/CLAUDE.md` must be absolute** (`@~/dotfiles/claude/ME.md`). A relative `@ME.md` resolves against `~/.claude/` when the file is loaded through the symlink, and silently imports nothing.
 - **Claude Code writes to `settings.json`** (via `/config`) and may replace the `~/.claude/settings.json` symlink with a plain file. If `ls -la ~/.claude/settings.json` isn't a link, copy the changes into `claude/settings.json` and relink.
-- **Don't edit `claude/skills/synced/`**: it's overwritten by Anthropic's skill sync.
+- **claude.ai skill sync is off** (`"syncClaudeAiSkills": false` in `claude/settings.json`), so Anthropic's example skills (`docx`, `pdf`, `pptx`, …) no longer land in `claude/skills/synced/`; Claude Code moves any leftovers to `claude/skills/.trash/`. Both folders are gitignored; don't edit them, and don't remove that setting unless the user wants those skills back.
 - **Tracked junk on `main`:** `editor/.DS_Store` and `editor/nvim/nvim.log` are committed, and `.DS_Store` isn't in `.gitignore`. Don't commit more of them.
 - **The repo is public.** `~/.ssh/config`, keys and anything machine-private stay out of it (`.ssh/` is gitignored for that reason).
 - **macOS has BSD tools:** `sed -i ''`, no GNU-only flags.
