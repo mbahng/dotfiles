@@ -35,7 +35,7 @@ Tie-breakers:
 In the terminal, the first sentence or two should already answer the question for the user's actual case; the motivation and example follow. Give the smallest complete answer and offer the next level of depth ("I can trace the error path too") instead of front-loading it.
 
 **Write a Markdown file** when any of these hold: there is a derivation or proof with several justified steps; several definitions/results build on each other; a code walkthrough needs a trace, a diagram, several listings, or real outputs; or the user asks for a write-up. Then:
-1. Write to `~/explanations/<kebab-topic>.md` (create the directory if needed), e.g. `~/explanations/uniform-convergence.md`. These are temporary files the user deletes when done, so keep the name short. If that exact file exists, append `-2`, `-3`, … rather than overwriting.
+1. Write to `<kebab-topic>.explanation.md` in the session's primary working directory (the directory Claude Code was started in, not wherever the Bash tool last `cd`'d), e.g. `uniform-convergence.explanation.md`, and give the user its absolute path. These are temporary files the user deletes when done, so keep the name short. If that exact file exists, append `-2`, `-3`, … before `.explanation.md` rather than overwriting.
 2. Use the mode's template: [assets/template-math.md](assets/template-math.md) or [assets/template-code.md](assets/template-code.md).
 3. In the terminal, reply with the file path and a 2–4 sentence summary: the question, the key idea or result in one line, and anything surprising (a hypothesis that turned out necessary, a bug, a counterexample, a comment that lies). Don't paste the file.
 
@@ -47,6 +47,8 @@ The full guide is [style-guide.md](~/.claude/skills/_shared/notes-style/style-gu
 - Motivate before defining: start from the problem, a question, or a naive attempt that fails.
 
 ## Gotchas (both modes)
+
+- **Keep the `.explanation.md` suffix.** The working directory is often a git repo (`~/mbahng-com` is public), and `*.explanation.md` is in the user's global gitignore (`~/dotfiles/git/ignore`, linked as `~/.config/git/ignore`), so these files never get swept into a commit. A plain `<topic>.md` would show up as untracked and could be published by `/commit`.
 
 - **The terminal doesn't render LaTeX.** In terminal answers, use Unicode math (∀, ∈, ≤, ∑, ‖x‖, x̂, ∂f/∂x) and inline code, not `$\sum_{i}$`. Use LaTeX (`$…$`, `$$…$$`) only in Markdown files.
 - **Use the user's notation for every formula**, in either mode: read [notation.md](~/.claude/skills/_shared/notes-style/notation.md) §0–1 plus the topic's section first.
