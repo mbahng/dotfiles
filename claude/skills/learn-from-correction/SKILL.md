@@ -1,7 +1,7 @@
 ---
 name: learn-from-correction
 description: >-
-  Use whenever the user corrects something you said or did, or you discover that an earlier claim, step, or change of yours was wrong. Triggers on pushback like "that's wrong", "no,", "that's not right", "you missed", "you forgot", "isn't it actually…?", "are you sure?", "that doesn't work", "check again", "that's not what I asked", or a correction stated without comment (the user just gives the right value, symbol, or fact). Also use when the user tells you a skill, config, or instruction of his says or does the wrong thing ("the X skill should…", "remember that"), and when you catch your own mistake mid-task. After fixing the mistake, record a lesson so the same mistake doesn't happen again in future sessions.
+  Use whenever the user corrects something you said or did, or you discover that an earlier claim, step, or change of yours was wrong. Triggers on pushback like "that's wrong", "no,", "that's not right", "you missed", "you forgot", "isn't it actually…?", "are you sure?", "that doesn't work", "check again", "that's not what I asked", "X shouldn't …", "this should be …", "fix this" after pointing out a defect (also in existing text you kept or touched while editing), or a correction stated without comment (the user just gives the right value, symbol, or fact). Also use when the user tells you a skill, config, or instruction of his says or does the wrong thing ("the X skill should…", "remember that"), and when you catch your own mistake mid-task. After fixing the mistake, record a lesson so the same mistake doesn't happen again in future sessions.
 ---
 
 # Learn from a correction
