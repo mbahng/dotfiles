@@ -50,7 +50,9 @@ Hand-off phrases: "This motivates the following definition.", "This leads to our
   3. *Countable Subadditivity*. …
 - **Define formulas with `\coloneqq`** in a displayed equation, typed signature first: `R: \mathcal{M}(X,Y) \to [0,+\infty], \quad R(h) \coloneqq \int \ell(h(x),y)\, d\mathbb{P}`.
 - **Equivalent definitions** go as a numbered list ("defined in the following equivalent ways: 1. *Smallest Subspace*… 2. *Set of Linear Combinations*…"), immediately followed by a proof of equivalence.
-- **Definitions that hide a claim get a proof right after** (well-definedness, "this is an equivalence relation"). The user says it outright: "these definitions are really theorems. However, I will introduce them as definitions and reserve the theorem environment for actual theorems."
+- **Definitions that hide a claim get a proof right after** (well-definedness, "this is an equivalence relation", "it is a σ-algebra", "this extends the integral for simple functions"). The user says it outright: "these definitions are really theorems. However, I will introduce them as definitions and reserve the theorem environment for actual theorems."
+  - **State the claim inside the definition box, and prove it in a `proof` environment directly under the box.** Never split it off into a separate lemma or proposition, even though most textbooks would. A "Lebesgue Integral for Bounded Functions Extends the Integral for Simple Functions" lemma was folded back into the definition's proof at the user's request.
+  - Keep the box itself to the definition and the one-line claims; every justification goes in the proof (see `write-notes` Gotchas).
 - **Afterwards:** a "Note that…" remark (it reduces to a familiar case, the converse fails, a look-alike is different), then examples and non-examples. "Note that if we set 𝒴 = ℝᵐ, then we get the ordinary linear regression model back."
 
 ## 4. Results and proofs
@@ -59,14 +61,21 @@ Hand-off phrases: "This motivates the following definition.", "This leads to our
 - **Statements:** short hypotheses ("Let … Then …"), with the key claim in a displayed equation. "That is," restates it formally. Lists of equivalences use "the following are equivalent".
 - **Proof openers:** "We claim that…", "It suffices to show…", "We wish to show…", "We prove bidirectionally.", "We proceed in two steps.", "If R(h) = ∞ there is nothing to prove, so suppose it is finite.", "WLOG…".
 - **Multi-part proofs:** the word "Listed." then an enumerate whose italic labels mirror the statement's (*Monotonicity*. … / *(i) ⟹ (ii)*. …).
+  - **In a theorem that bundles several independent facts, the proof's top-level items are exactly those facts, nothing else.** A helper fact the items rely on goes in its own lemma, with its own proof, placed before the theorem and before any earlier result that uses it; the items then cite it. Example: tool items like *Lower Integral at Most Upper Integral* and *Sandwich Criterion* inside the bounded-function Axiomatic Properties proof became the lemmas "Lower Lebesgue Integral is at Most Upper Lebesgue Integral" and "Cauchy Criterion of Lebesgue Integral of Bounded Functions".
+  - Sub-items inside one fact's proof are fine (e.g. *Scalar Multiples* / *Sums* under *Linearity*).
+  - Only a big theorem whose proof is one multi-step argument may use free-form step items (see "Long proofs").
+  - This is different from claims made by a *definition*, which are proved directly under the definition rather than split into a lemma (§3).
 - **Long proofs:** split into descriptively named steps: *Reduce to X ≥ 0*. … *Truncation*. … *Fill in the gaps by monotonicity*. … ("Let's do this step by step.").
+- **No dense paragraphs.** A long proof that makes several separate points is an enumerate, one `\item \textit{<Short Title-Case Name>}.` per point (`\item \textit{Existence of a Representation}.`, `\item \textit{Integral over Subsets}.`), opened by "Listed." when the points mirror claims in the statement. The user rejected a three-claim well-definedness proof written as one run-on paragraph.
+  - **A short proof stays as prose**, even if it touches two points, as long as displayed `equation`/`align` blocks break it up. Don't force step items onto it: the user kept the uniform-convergence-of-integrals proof as one short paragraph with two displays rather than "We proceed in two steps."
+- **Balance inline math and displays.** The user likes a healthy mix: short expressions inline, and the key inequalities and computations in `equation`/`align` environments, so the page looks spaced out rather than dense. A proof that is all inline math reads as a wall of text; one that displays every small expression is choppy.
 - **Computation chains:** `align` with one manipulation per line and the relation in the left column (`&= `, `&\leq `). Justify each step in one of three ways:
   - a tag: `\tag{triangle inequality}`;
   - an underbrace: `\underbrace{\int_{E\setminus F} f}_{=0}` or `\underbrace{\cdots}_{1 \times N}` for shapes;
   - prose right after: "where the first equality follows from the definition and the second from substituting…".
 
   Chain consequences with `\implies`.
-- **Detail level:** spell out foundational ε-arguments fully ("Fix ε > 0…", "Since this holds for all ε > 0…"). One-line genuinely trivial items ("This is immediate since…"). If a step is skipped, say so honestly ("this becomes too messy to write, but the idea is…") instead of pretending.
+- **Detail level:** spell out foundational ε-arguments fully ("Fix ε > 0…", "Since this holds for all ε > 0…"). Routine steps the reader is assumed to know need no citation, e.g. linearity, the triangle inequality and monotonicity of the integral inside a computation chain (cite the less obvious facts, like measurability of a limit or integrability). One-line genuinely trivial items ("This is immediate since…"). If a step is skipped, say so honestly ("this becomes too messy to write, but the idea is…") instead of pretending.
 - **Keep instructive wrong turns:** "I will start off with my first incorrect attempt since it is a good lesson."
 - **After the proof:** interpret and tie back ("Therefore, we call the derivative also the *best linear approximation*."). Show that each hypothesis is needed with a counterexample ("Both the reversal and the disjointness hypothesis are necessary…").
 - **Generalize, then specialize:** state the general version, then note the familiar one is a special case ("For n = 1 this is the previous theorem.").

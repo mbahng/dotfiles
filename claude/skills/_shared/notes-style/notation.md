@@ -280,7 +280,7 @@ How the notes' `.tex` source is written, beyond symbol choice. Every notes skill
 1. **Every box, figure and table has a label**, on the line after `\begin{...}[Title]`, or after the caption for figures and tables. `proof` and `solution` have none, since they belong to the box above.
 2. **Prefixes:** `def:`; `thm:` for theorem, lemma, corollary, proposition and axiom; `ex:` for example and exercise; `fig:`, `tab:`, `alg:`, `code:`, `qst:` (question), `heur:`. Any other custom box uses its environment name.
 3. **Labels are kebab-case** and come from the title: `\begin{theorem}[Some Named Result]` gets `thm:some-named-result`. A repeated name gets `-2`.
-4. **References are `\hyperref[label]{words}`**, where the words say what the target is. No `\ref`, `\eqref`, or typed numbers.
+4. **References are `\hyperref[label]{words}`**, where the words say what the target is. No `\ref`, `\eqref`, or typed numbers. **The target must define the concept the words refer to in context, not just a box whose title shares a word.** Check this for every link on a line you edit or audit, including links already there: "$f$ is \hyperref[pst-def:bounded-set]{bounded}" sent a bounded *function* to Bounded Set. If no note defines the concept, leave the word unlinked and propose a definition in its home note.
 5. **Point to the named box, not to an equation.** Link an equation only if no box states the fact, and still in words.
 6. **Indentation doesn't mix tabs and spaces.** Mixed files become 2 spaces. Files that only use tabs are left alone. Trailing spaces at the end of a line don't matter: never strip, flag or report them.
 7. **Quotes are ` ``...'' `**, never `"..."`, outside code, TikZ and tikz-cd.
