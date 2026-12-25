@@ -7,6 +7,10 @@ Some useful symlinks.
 ```
 ln -s ~/dotfiles/conda/condarc ~/.condarc
 
+# git global ignore
+mkdir -p ~/.config/git
+ln -sfn ~/dotfiles/git/ignore ~/.config/git/ignore
+
 # claude code (global config in claude/)
 mkdir -p ~/.claude
 ln -sfn ~/dotfiles/claude/CLAUDE.md ~/.claude/CLAUDE.md

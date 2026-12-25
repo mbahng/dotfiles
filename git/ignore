@@ -1,0 +1,4 @@
+**/.claude/settings.local.json
+
+# explain skill write-ups (temporary, never commit)
+*.explanation.md

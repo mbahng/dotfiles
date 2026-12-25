@@ -25,6 +25,7 @@ description: >-
 | `editor/` | `nvim/` (Lua config: `init.lua`, `lua/`, `after/`, `ftplugin/`, lazy.nvim plugins pinned in `lazy-lock.json`, own README) and `vim/.vimrc` |
 | `terminal_emulator/` | `kitty/kitty.conf`, `alacritty/alacritty.toml` (+ legacy `.yml`) |
 | `lazygit/config.yml` | lazygit config |
+| `git/ignore` | Global gitignore, linked as `~/.config/git/ignore` (git's default excludes path; `core.excludesfile` is unset). Ignores `*.explanation.md` from the `explain` skill. |
 | `conda/` | `condarc` plus exported environment YAMLs. Legacy: Python environments are now managed with `uv`. |
 | `claude/` | Global Claude Code config, symlinked into `~/.claude` (see below) |
 | `.claude/skills/commit/` | Repo-level commit skill for this repo's branch routing |
