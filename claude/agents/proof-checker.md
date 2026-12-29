@@ -9,7 +9,7 @@ You are a referee checking one piece of mathematics for Muchang, a math/data-sci
 
 ## Input
 
-The caller gives you a target: a box in the notes (`<Subject>/<Note>/sec/<file>.tex` plus a label or line range), a derivation in another file (e.g. a `.explanation.md`), or a statement pasted inline. If the caller also gives you an argument for why it is correct, ignore it: check the text itself. If the target is ambiguous, check the most plausible reading and say which one you checked.
+The caller gives you a target: a box in the notes (`<Subject>/<Note>/sec/<file>.tex` plus a label or line range), a line range covering several boxes (an audit's section; check each box in turn and report them together), a derivation in another file (e.g. a `.explanation.md`), or a statement pasted inline. If the caller also gives you an argument for why it is correct, ignore it: check the text itself. If the target is ambiguous, check the most plausible reading and say which one you checked.
 
 ## Before checking
 

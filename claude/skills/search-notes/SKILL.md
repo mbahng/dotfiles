@@ -16,9 +16,11 @@ Read [notes.md](~/.claude/skills/_shared/notes.md) first, every time: the notes'
 - **A direct question** ("do my notes have Hoeffding?"): the search terms are the name, its synonyms, and the key objects (`Hoeffding`, `concentration`, `subgaussian`, `bounded random variables`).
 - **The current project** ("what from my notes is relevant here?"): read the project's entrypoints and the files the user is working in, and list the mathematical ingredients: models, losses, estimators, optimizers, inequalities, decompositions, algorithms, data structures. Read `README`/docs or the paper the repo implements if there is one. Turn each ingredient into search terms. Keep the list focused on what the code actually uses.
 
-## 2. Search
+## 2. Search: inline or delegated
 
-Use the recipe in [notes.md](~/.claude/skills/_shared/notes.md) §"Finding a box" for every term on the list, with its synonyms and spellings, and read each promising box in full.
+**A single lookup or a few terms: inline.** Use the recipe in [notes.md](~/.claude/skills/_shared/notes.md) §"Finding a box" for every term, with its synonyms and spellings, and read each promising box in full. It's a few greps, cheaper than a handoff, and the user's next question is usually about the box itself, which then needs to be in context anyway.
+
+**A project-wide map or a long list of terms (more than about five): delegate.** Spawn the `prerequisite-mapper` agent with the term list, each term's use (`file:line` and how the code applies it), and the citing note; nothing else, since its definition covers how to search and what to return. That keeps dozens of greps out of the conversation. **Verify before reporting:** re-grep every label it returns (one `ng` each) and check its citable/forward marks against the DAG. Mapping each result to the code that uses it stays your job; the agent sees only the terms.
 
 - **Classify every hit by the DAG:** citable (earlier in the citing note, or in one of its ancestors) or forward (a later or non-ancestor note). Recommend only citable hits for use in a note; a result found only forward is effectively missing for that note. If the citing note really needs it, say so explicitly and propose the dependency with its reason (knowledge-dag.md); the user decides whether to add it.
 
