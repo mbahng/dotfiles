@@ -65,3 +65,4 @@ See style-guide §6 for more.
 - **Don't copy the notes' rough edges:** typos, empty proofs, "Trivial." for steps that aren't trivial, or placeholder sections. Imitate the voice and structure, not the gaps.
 - **Don't copy notation from transcribed textbook exercises** (Rudin, Munkres, Durrett, Folland) in the notes; notation.md §0 explains why.
 - **Intuition vs rigor:** flag loose talk ("Intuitively,", "A good---yet not completely accurate---intuition…") so it isn't mistaken for a proof.
+- **Before saying the notes lack a result, or that a cited theorem "only goes one way", open the box and read every part and its proof.** I told the user that Absolute Continuity of the Integral only gives integrable ⟹ ε-δ and that the converse on finite measure spaces needed Sierpiński's theorem. Part 2 of that same box proves the converse in three lines (cut off at {|f| > k}), and the user had to point it out.
