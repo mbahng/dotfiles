@@ -1,69 +1,97 @@
-# <Topic>
+# <Repo or subsystem>
 
 <!--
-Layout for a written code explanation. Delete these comments. Keep only the sections the topic needs. Cite `path/to/file.py:42` for every claim about the code. Listings are real code, trimmed with `…`, never paraphrased. Math: $…$ inline, $$…$$ display, in the user's notation. Footnotes: [^1].
+Layout for a codebase or subsystem walkthrough (code.md). Delete these comments. Sections run in the order the program executes. Cite `path/to/file.py:42` for every claim about the code. Listings are real code, trimmed with `…`, never paraphrased. Math: $…$ inline, $$…$$ display, in the user's notation. Footnotes: [^1].
 -->
 
-<Opening prose, 1–3 paragraphs: what this code is for, what would go wrong without it, and the question this answers. Name the user's actual case (the input, command, or bug they asked about). If the user's notes cover the underlying concept, point to them.>
+<1–2 paragraphs: what this code does, the question this answers, and the concrete run followed throughout (the config file).>
 
-## Overview
+## Module graph
 
 ```
- <entrypoint>  ──(request / batch / event)──▶  <component A>  ──▶  <component B>
-                                                    │
-                                                    ▼
-                                              <state / output>
+┌──────────────────────────── Trainer ────────────────────────────┐
+│                                                                 │
+│  Dataset ──batch {x, y}──▶ Model ──logits (B,K)──▶ Loss         │
+│     │                        ▲                       │          │
+│     └──────── y ─────────────┼──────────────────────▶│          │
+│                              │                  scalar loss     │
+│                         step()│                      ▼          │
+│                              └───────────────── Optimizer       │
+└────────────────────────────────┬────────────────────────────────┘
+                                 │ metrics dict
+                                 ▼
+                            Metrics ──▶ Logger ──▶ saved/<run>/
 ```
 
-<One sentence per box: which module owns it (`path/`), and what it hands to the next.>
+| Module | Entry | Reads config |
+|---|---|---|
+| Dataset | `init_dataset` (`src/dataset/__init__.py:<line>`) | `run.dataset` |
+| … | … | … |
 
-## Walking the path
+<Where the code departs from the README's diagram, if it has one. Omit if it doesn't.>
 
-<!-- One subsection per component, in the order the data flows. Add one concept per step. -->
+## 0. Running it
 
-### 1. <Component A> (`path/to/a.py`)
+```bash
+<exact command>
+```
 
-**Code** (`path/to/a.py:40-58`)
+<The config file followed throughout, and the handful of keys that matter.>
+
+## 1. <Stage, e.g. Loading the config> (`path/to/file.py`)
+
+**Contract.** <input> → <output>, with types and shapes. Reads `<config.keys>`:
+```yaml
+<the real lines from the config file>
+```
+
+**Code** (`path/to/file.py:40-58`)
 ```python
-def handle(req):
-  …
-  batch = collate(req.items)   # groups items by length to cut padding
-  return model(batch)
+<real lines, trimmed with …>
 ```
+1. In line 42, …
 
-1. In line 42, … 
-2. …
+**Details.**
+- <specific> → <consequence> (`file:line`)
 
-**Output** (real run, or labeled as reasoning if not run)
+## 2. <Next stage, e.g. Building the model>
+
+<Same shape. When the stage computes a math function, put the math first:>
+
+> **Definition 3 (<Name>).** Let … Then
+> $$ <formula in the user's notation> $$
+
+<Derivation with justified steps, shapes under terms; cite his notes for the underlying concept.>
+
+**Code that computes it** (`path:lines`)
+```python
+<real lines>
 ```
->>> handle(example)
-…
-```
-
-### 2. <Component B> (`path/to/b.py`)
-
-…
-
-<!-- Math inside the code: state the formula in the user's notation, derive it with justified steps, then map symbols to code. -->
-
-## The math
-
-$$ <formula> $$
 
 | Symbol | Code | Shape | Where |
 |---|---|---|---|
-| $W_Q$ | `self.q_proj.weight` | `(d_model, d_k)` | `model/attn.py:42` |
+| $W$ | `self.fc.weight` | `(K, d)` | `src/model/mlp.py:<line>` |
 
-<Where the code departs from the formula and why: log-space, fusion, a different normalization, an approximation.>
+<Where the code departs from the formula, and why.>
+
+## N. What lands on disk
+
+```
+saved/<run>/
+  cfg.yml
+  0000/  …
+```
+
+<How to resume or rerun.>
+
+## Details to keep track of
+
+| Detail | Consequence | Where |
+|---|---|---|
+| <e.g. loss reduces by sum> | <lr range valid only at this batch size> | `src/loss/loss.py:<line>` |
 
 ## Why it's built this way
 
-<Recorded reasons first, each with its source (commit sha, PR number, doc). Then inference, labeled as such. Rejected alternatives if recorded.>
-
-## Common trap
-
-<The bug or misreading this code invites: what happens, why, and the correct mental model. Omit if there isn't one.>
-
-<"Really just" reduction in one sentence. No summary section.>
+<Only if asked or if a design choice is the point. Recorded reasons first, each with its source; then inference, labeled as such.>
 
 [^1]: <Aside, caveat, version dependence, or source.>
