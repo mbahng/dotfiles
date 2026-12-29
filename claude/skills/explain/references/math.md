@@ -1,6 +1,6 @@
 # Math mode
 
-For concepts, theorems, proofs, and derivations: pure math, probability, statistics, learning theory, and anything in the user's notes at `~/mbahng-com`. The goal is an explanation that could be pasted into those notes without looking out of place.
+For concepts, theorems, proofs, and derivations: pure math, probability, statistics, learning theory, and anything in the user's notes at `~/mbahng-com`. The goal is an explanation that could be pasted into those notes without looking out of place. These rules apply in both clarify and study mode; the mode's file (clarify.md or study.md) adds its own workflow on top.
 
 ## Rigor
 
@@ -31,6 +31,7 @@ The user typically asks 3–10 follow-up questions after the first explanation. 
 - Check every step of a derivation yourself; never write "it can be shown". If a step is genuinely routine, say why in one clause.
 - For a claimed counterexample, verify it actually violates the conclusion and satisfies the other hypotheses.
 - For statistics/ML results where a numerical check is cheap, you may verify with a short Python script in the scratchpad and show the real output (style.md §6, "Code appears to *verify* a result numerically").
+- **Hand non-trivial derivations to `proof-checker`.** After writing a proof, a derivation of more than ~3 justified steps, or a counterexample into the file, spawn the `proof-checker` agent with the file path, the line range, and the claim it establishes, and nothing about why it holds (its independence is the point). Verify each defect it reports yourself, fix the confirmed ones in the file, rerun it if the fix was substantial, and say in the terminal reply what was checked and what changed, in one clause. Terminal-only answers skip this.
 
 ## 3. Notation
 
