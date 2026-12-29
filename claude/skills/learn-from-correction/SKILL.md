@@ -53,8 +53,21 @@ Pick the most specific place that will be loaded when the same situation comes u
 |---|---|
 | Something a skill covers (it happened while a skill was active, or a skill *should* have prevented it) | That skill's `Gotchas` section, or the reference file for that topic (e.g. notation or notes-style slip → `claude/skills/_shared/notes-style/notation.md` or `style-guide.md`, which every notes skill reads). Edit the existing rule if one is close. |
 | A general habit, preference, or tool behavior, not tied to one skill or repo | `~/dotfiles/claude/LESSONS.md`, under the matching heading (create the heading if needed). This file is imported by `CLAUDE.md`, so it's loaded every session. |
-| A fact about one specific repo (its architecture, conventions, commands, gotchas) | That project's memory (the auto-memory directory for the repo), as a `feedback` memory. Don't edit a repo's committed `CLAUDE.md` without asking, since others may share it. |
+| A fact about one specific repo (its architecture, conventions, commands, gotchas) | The repo itself, by the sub-table below. |
 | The user themselves (their background, how they want answers) | `~/dotfiles/claude/ME.md` (imported by `CLAUDE.md`, so loaded every session). |
+
+**Repo facts go in the repo, not in auto-memory.** Auto-memory is keyed on the directory the session was launched from, not on the repo (`~/mbahng-com` already has 13 separate memory dirs, one per subdirectory), and it is local to one machine and unversioned, so a lesson saved there is invisible from a sibling directory, from the other machine, and to anyone else. Work down this list and take the first row that fits:
+
+| The repo fact is… | Write it to |
+|---|---|
+| An invariant the code could enforce (a coupled config field, a wrong key, a sign convention a test can pin) | An assertion, a clear error, or a check script, so the mistake can't recur silently. That's a code change beyond the correction, so propose it; if the user agrees, the check is the lesson and no note is needed. |
+| A procedure a project skill covers (launching, staging, cleanup, …) | That skill's `Gotchas` section, in `<repo>/.claude/skills/<skill>/SKILL.md`. Skills load only when their task comes up, so this is where most of a large repo's gotchas belong. |
+| Local to one part of the codebase | A nested `CLAUDE.md` in that subdirectory (e.g. `src/model/CLAUDE.md`), which loads only when Claude works there. Create it if needed. |
+| Something every session in the repo needs (environment, cardinal rules) | The repo's root `CLAUDE.md`, under the matching heading. Keep it lean: it costs context in every session. |
+| A finding or result, not a rule (an experiment's outcome, a corrected conclusion) | Not a lesson. Put it in the repo's docs (e.g. `docs/findings.md`) with at most a one-line pointer from `CLAUDE.md`. |
+| Personal, machine-specific, or provisional | Auto-memory, as a `feedback` memory, saved from the session whose working directory is the repo root (not a subdirectory). |
+
+Write committed files directly only in repos the user owns (his own remote, and he's the only or main committer, e.g. `ripe`, `mbahng-com`, `dotfiles`; check `git shortlog -sn` if unsure). In a shared repo, propose the edit and ask first; if he declines, fall back to auto-memory.
 
 Before writing, read the target and check for an existing rule that already covers this. Merge into it rather than adding a near-duplicate. Keep `LESSONS.md` short: if it grows past ~50 rules, propose moving clusters of rules into the skill they belong to.
 
