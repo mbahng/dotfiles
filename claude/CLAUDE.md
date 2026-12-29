@@ -23,12 +23,12 @@ When editing LaTeX files, Python files, or any code files:
 
 # Math notation and writing style
 
-My notation and writing style are documented in `~/dotfiles/claude/skills/_shared/notes-style/`. Read them whenever the task involves math or my notes, even outside a skill:
+My notation and writing style are documented in `~/dotfiles/claude/skills/_shared/`. Read them whenever the task involves math or my notes, even outside a skill:
 
 - `notation.md`: the exact symbols I use, by subject (§0–1 always, then the topic's section), how to render them in Markdown and the terminal (§9), and the LaTeX source conventions for my notes (§10).
-- `style-guide.md`: how I structure and voice explanations (motivation before definitions, named results, justified steps, examples and counterexamples).
+- `style.md`: how I structure and voice explanations (motivation before definitions, named results, justified steps, examples and counterexamples).
 
-Which of my notes builds on which is in `~/dotfiles/claude/skills/_shared/notes-dag.md`. Read it before citing, linking, or placing material across notes: a note may cite only its ancestors, never forward.
+Which of my notes builds on which is in `~/dotfiles/claude/skills/_shared/knowledge-dag.md`. Read it before citing, linking, or placing material across notes: a note may cite only its ancestors, never forward. Its §"Placing a new box" is the procedure for where a missing result belongs. How to find, read, and cite a box in my notes is in `~/dotfiles/claude/skills/_shared/notes.md`.
 
 # Corrections
 

@@ -25,24 +25,24 @@ If the user only asked "is this relevant?", stop here with a verdict tied to his
 
 ## 3. Map the background to the notes
 
-- **Place the paper in [notes-dag.md](~/.claude/skills/_shared/notes-dag.md) first.** Read it every time and decide which note the paper extends (its home note). That note's ancestors are the background the paper may lean on; everything else it needs is either new to him or a dependency the notes don't have yet.
+- **Place the paper in [knowledge-dag.md](~/.claude/skills/_shared/knowledge-dag.md) first.** Read it every time and decide which note the paper extends (its home note). That note's ancestors are the background the paper may lean on; everything else it needs is either new to him or a dependency the notes don't have yet.
 - List the prerequisites the paper relies on: definitions, inequalities, theorems, standard models and algorithms.
-- For each, run the `search-notes` procedure and cite the box (`name`, `file:line`, label), ordered along the DAG and marked citable or forward from the home note. Note hypothesis mismatches (the paper uses a version under weaker assumptions than the notes prove).
+- For each, run the `search-notes` procedure and cite the box in the format of [notes.md](~/.claude/skills/_shared/notes.md), ordered along the DAG and marked citable or forward from the home note. Note hypothesis mismatches (the paper uses a version under weaker assumptions than the notes prove).
 - List prerequisites **not in his notes** separately; these are what he'll need to learn or add.
-- **Name where it would go in the notes,** one home per new definition or result (the define-once rule in [notes-dag.md](~/.claude/skills/_shared/notes-dag.md)): the minimal structure it needs and the earliest note with that structure whose ancestors contain every cited prerequisite. Material that only restates something already in the notes gets a citation, not a new home. That placement fits without forward references. If no listed note works because a prerequisite sits outside every candidate's ancestors, propose the missing dependency (the edge and why it's needed) for the user to decide.
+- **Name where it would go in the notes,** one home per new definition or result, by [knowledge-dag.md](~/.claude/skills/_shared/knowledge-dag.md) §"Placing a new box". Material that only restates something already in the notes gets a citation, not a new home.
 
 ## 4. The new parts, in his notation
 
-- Restate the paper's main definitions and results using the user's notation ([notation.md](~/.claude/skills/_shared/notes-style/notation.md) §0–1 plus the topic's section; usually §5 measure and probability and §7 statistics and ML). Keep a short table mapping the paper's symbols to his where they differ.
-- Follow his style ([style-guide.md](~/.claude/skills/_shared/notes-style/style-guide.md)): motivate each new definition from the problem, name results, justify steps.
+- Restate the paper's main definitions and results using the user's notation ([notation.md](~/.claude/skills/_shared/notation.md) §0–1 plus the topic's section; usually §5 measure and probability and §7 statistics and ML). Keep a short table mapping the paper's symbols to his where they differ.
+- Follow his style ([style.md](~/.claude/skills/_shared/style.md)): motivate each new definition from the problem, name results, justify steps.
 - **Check the key derivations** (the main theorem's proof sketch, the core update rule or estimator) step by step. Flag gaps, unstated assumptions, and steps that rely on an appendix you didn't verify. Distinguish "I checked this" from "the paper claims this".
 - Calibrate depth to his level in the subject (the "What I know" table in `ME.md`).
 
 ## 5. Output
 
-- Short answers in the terminal; anything longer in `~/explanations/paper-<short-title>.md`, laid out as: citation → problem → contribution → setting → background from your notes (with citations, in DAG order) → not in your notes → where it would go (home note, and any proposed dependency) → new definitions and results (in his notation) → derivation check → open questions / limitations. Reply with the path and 2–3 sentences: the contribution, how much of it builds on what he knows, and the most important caveat.
+- Short answers in the terminal; anything longer in `paper-<short-title>.explanation.md` in the session's primary working directory (the directory Claude Code was started in; the suffix is globally gitignored), laid out as: citation → problem → contribution → setting → background from your notes (with citations, in DAG order) → not in your notes → where it would go (home note, and any proposed dependency) → new definitions and results (in his notation) → derivation check → open questions / limitations. Reply with the path and 2–3 sentences: the contribution, how much of it builds on what he knows, and the most important caveat.
 - Follow-up questions append to the same file, as in `explain`'s math mode.
-- **Into the notes:** if he wants the new material in his notes, that's `write-notes`, run in `~/mbahng-com`, into the note named in §3 per notes-dag.md (`Research/` is the paper library, not notes). Don't write to the notes from this skill, and don't add the paper to the library unless he asks. If he does: create `Research/<subject>/<year><firstauthor>_<slug>/` with the PDF and a `.md` holding `[[<dir>.pdf]]` and `#tags`, like the existing entries. Then, only for `statistics`, `quantum_computing` or `blockchain`, regenerate the index with `cd ~/mbahng-com/Research && python3 index` (it uses relative paths, so it must run from `Research/`); other subjects have no index to regenerate.
+- **Into the notes:** if he wants the new material in his notes, that's `write-notes`, run in `~/mbahng-com`, into the note named in §3 per knowledge-dag.md (`Research/` is the paper library, not notes). Don't write to the notes from this skill, and don't add the paper to the library unless he asks. If he does: create `Research/<subject>/<year><firstauthor>_<slug>/` with the PDF and a `.md` holding `[[<dir>.pdf]]` and `#tags`, like the existing entries. Then, only for `statistics`, `quantum_computing` or `blockchain`, regenerate the index with `cd ~/mbahng-com/Research && python3 index` (it uses relative paths, so it must run from `Research/`); other subjects have no index to regenerate.
 
 ## Gotchas
 

@@ -51,7 +51,7 @@ Pick the most specific place that will be loaded when the same situation comes u
 
 | The mistake was about… | Write the lesson to |
 |---|---|
-| Something a skill covers (it happened while a skill was active, or a skill *should* have prevented it) | That skill's `Gotchas` section, or the reference file for that topic (e.g. notation or notes-style slip → `claude/skills/_shared/notes-style/notation.md` or `style-guide.md`, which every notes skill reads). Edit the existing rule if one is close. |
+| Something a skill covers (it happened while a skill was active, or a skill *should* have prevented it) | That skill's `Gotchas` section, or the reference file for that topic (e.g. notation or notes-style slip → `claude/skills/_shared/notation.md` or `style.md`, which every notes skill reads). Edit the existing rule if one is close. |
 | A general habit, preference, or tool behavior, not tied to one skill or repo | `~/dotfiles/claude/LESSONS.md`, under the matching heading (create the heading if needed). This file is imported by `CLAUDE.md`, so it's loaded every session. |
 | A fact about one specific repo (its architecture, conventions, commands, gotchas) | The repo itself, by the sub-table below. |
 | The user themselves (their background, how they want answers) | `~/dotfiles/claude/ME.md` (imported by `CLAUDE.md`, so loaded every session). |

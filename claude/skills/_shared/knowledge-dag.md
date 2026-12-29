@@ -18,6 +18,20 @@ Which of the user's notes at `~/mbahng-com` may cite which. The notes are layere
 - **Statistics, Computer_Science, and Physics build on Math:** every Statistics, Computer_Science, and Physics note may cite any Math note (`Math/*` as a parent means every Math note), while a Math note citing them is a forward reference. These subjects don't cite each other unless a line below says so.
 - **Unconstrained:** notes not listed here (Combinatorics, Number_Theory, the other Statistics and Computer_Science notes such as RNN, SLAM, or Blockchain, and the smaller subjects). Their links into Math are fine by the rule above.
 
+## Placing a new box
+
+The procedure for "where would this go?", used whenever a definition or result is missing from the notes: explaining it, reading a paper that needs it, or writing it in. It applies the define-once rule above down to a specific spot. Find boxes with [notes.md](notes.md).
+
+1. **Minimal structure and home note.** Per the define-once rule: the least structure the box needs in its fully rigorous formulation, then the earliest note among the topic's note and its ancestors that has that structure. Propose it there, not in the note the question came from, and say that note should cite it.
+2. **List its prerequisites**, the definitions and results its statement and proof use, and find each in the notes. A prerequisite that is also missing is placed first, by this same procedure.
+3. **Check the home covers them.** Every prerequisite must be earlier in the home note or in one of its ancestors. If one lives only in a later or non-ancestor note, the home is wrong: move to the earliest note whose ancestors cover every prerequisite. If no note works, propose the missing dependency (rules above).
+4. **Pick the earliest spot after every same-note prerequisite** (`\include` order, then line order; notes.md). Prefer the subsection whose topic it extends, right after its last prerequisite and before the first existing box that would use it. If no existing spot works, propose a new subsection after the last prerequisite. Never propose a spot that needs a forward reference.
+5. **Report it** in this form, with every title, line, and label copied from grep results:
+   ```
+   Best place: <Subject>/<Note>/sec/<file>.tex, in \subsection{<name>} after <Box title> (<file>.tex:<line>, <label>), since it uses <Box> (…), <Box> (…)
+   ```
+   Then list any missing prerequisites and any proposed dependency as separate items for the user to decide.
+
 ## Parents
 
 One line per note, `Subject/Note: parents`, using the folder names in `~/mbahng-com`. `*` means every note; `Math/*` means every Math note. Scripts parse these lines: keep the format.

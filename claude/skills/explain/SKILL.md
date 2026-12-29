@@ -10,7 +10,7 @@ Explain things the way the user writes their own textbook-style notes (`~/mbahng
 
 ## 0. Route: math or code
 
-Decide the mode before doing anything else, then read that mode's file and follow it. In math mode, also read [notes-dag.md](~/.claude/skills/_shared/notes-dag.md) every time: it says which note each topic lives in and which notes it builds on, which decides what you cite and where missing material belongs.
+Decide the mode before doing anything else, then read that mode's file and follow it. In math mode, also read [knowledge-dag.md](~/.claude/skills/_shared/knowledge-dag.md) every time: it says which note each topic lives in and which notes it builds on, which decides what you cite and where missing material belongs.
 
 | Mode | When | Read |
 |---|---|---|
@@ -43,7 +43,7 @@ When unsure, prefer the terminal for "what is X" questions and the file for "why
 
 ## 2. Voice (both modes)
 
-The full guide is [style-guide.md](~/.claude/skills/_shared/notes-style/style-guide.md); §8 covers voice. The core:
+The full guide is [style.md](~/.claude/skills/_shared/style.md); §8 covers voice. The core:
 - Motivate before defining: start from the problem, a question, or a naive attempt that fails.
 
 ## Gotchas (both modes)
@@ -51,7 +51,7 @@ The full guide is [style-guide.md](~/.claude/skills/_shared/notes-style/style-gu
 - **Keep the `.explanation.md` suffix.** The working directory is often a git repo (`~/mbahng-com` is public), and `*.explanation.md` is in the user's global gitignore (`~/dotfiles/git/ignore`, linked as `~/.config/git/ignore`), so these files never get swept into a commit. A plain `<topic>.md` would show up as untracked and could be published by `/commit`.
 
 - **The terminal doesn't render LaTeX.** In terminal answers, use Unicode math (∀, ∈, ≤, ∑, ‖x‖, x̂, ∂f/∂x) and inline code, not `$\sum_{i}$`. Use LaTeX (`$…$`, `$$…$$`) only in Markdown files.
-- **Use the user's notation for every formula**, in either mode: read [notation.md](~/.claude/skills/_shared/notes-style/notation.md) §0–1 plus the topic's section first.
+- **Use the user's notation for every formula**, in either mode: read [notation.md](~/.claude/skills/_shared/notation.md) §0–1 plus the topic's section first.
 - **Never invent outputs, memory addresses, or citations.** If you couldn't run the code, say what it would print and why, and label it as reasoning, not observed output.
 - **Label inference.** Anything you didn't read in the source, the notes, the history, or a run (historical intent, "probably for performance", how a dependency behaves internally) gets flagged as inference, as does any uncertainty.
 - **Stay read-only.** Don't fix the bug you found while explaining or start related work; point it out and let the user decide.

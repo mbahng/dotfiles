@@ -27,7 +27,7 @@ Keep recorded reasons and your own inference visibly apart ("The commit message 
 ## 4. Math inside the code
 
 When the code implements math (a loss, an estimator, an update rule, a numerical-stability trick):
-1. **State the math first**, in the user's notation: read [notation.md](~/.claude/skills/_shared/notes-style/notation.md) §0–1 plus the topic's section (usually §7 stats/ML or §8 CS). Derive it with the math-mode rules ([math.md](math.md) §2 and §4.3): every step justified, shapes under terms.
+1. **State the math first**, in the user's notation: read [notation.md](~/.claude/skills/_shared/notation.md) §0–1 plus the topic's section (usually §7 stats/ML or §8 CS). Derive it with the math-mode rules ([math.md](math.md) §2 and §4.3): every step justified, shapes under terms.
 2. **Map symbols to code** with a small table: symbol, variable name, shape/dtype, `file:line`. E.g. `W_Q` ↔ `self.q_proj.weight`, `(d_model, d_k)`, `model/attn.py:42`.
 3. **Point out where the code departs from the textbook formula** and why: log-space computation, fused kernels, a different normalization convention, an approximation, batching. These departures are usually what the user actually needs to understand.
 4. **Verify numerically when cheap:** a few lines comparing the repo's function against a naive implementation of the formula, with real output.
@@ -35,7 +35,7 @@ When the code implements math (a loss, an estimator, an update rule, a numerical
 
 ## 5. Structure
 
-Read [style-guide.md](~/.claude/skills/_shared/notes-style/style-guide.md) §6 ("Programming / systems") and §7 before writing a file-length explanation. The shape:
+Read [style.md](~/.claude/skills/_shared/style.md) §6 ("Programming / systems") and §7 before writing a file-length explanation. The shape:
 
 1. **Motivation:** what problem this code solves, or what would go wrong without it.
 2. **Overview diagram** for anything spanning more than two components: a small ASCII diagram of the components and what passes between them (works in both the terminal and Markdown).

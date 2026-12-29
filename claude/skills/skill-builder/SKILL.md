@@ -54,7 +54,7 @@ It carries the whole burden of triggering: it's the only part loaded before acti
 - **A `## Gotchas` section** with concrete, environment-specific traps, kept in `SKILL.md` where they're read before the situation arises. Corrections from the user go here.
 - **Patterns as needed:** a checklist for multi-step work, a validation loop (do, check, fix, repeat), plan-validate-execute for destructive or batch operations, an output template for fixed formats.
 - **Progressive disclosure:** `SKILL.md` under 500 lines and ~5000 tokens. Move detail into `references/` or `assets/` one level deep, and say *when* to read each file ("read `references/x.md` if …"), not just that it exists. Link files inside the skill with relative paths.
-- **House style:** follow `~/dotfiles/claude/CLAUDE.md` (no hard-wrapping, 2-space indents), and for math, `notation.md` and `style-guide.md`.
+- **House style:** follow `~/dotfiles/claude/CLAUDE.md` (no hard-wrapping, 2-space indents), and for math, `notation.md` and `style.md`.
 - **Scripts** (`scripts/`): only when Claude would otherwise rewrite the same logic each run. Non-interactive, `--help` with examples, clear errors that say what to do, structured output on stdout and diagnostics on stderr, meaningful exit codes, `--dry-run` for anything destructive. Python scripts declare dependencies inline (PEP 723) and run with `uv run`. Details in [references/best-practices.md](references/best-practices.md) §"Scripts". Add a test file when the script has logic worth protecting.
 
 ## 5. Validate
