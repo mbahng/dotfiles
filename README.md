@@ -17,6 +17,7 @@ ln -sfn ~/dotfiles/claude/CLAUDE.md ~/.claude/CLAUDE.md
 ln -sfn ~/dotfiles/claude/settings.json ~/.claude/settings.json
 ln -sfn ~/dotfiles/claude/skills ~/.claude/skills
 ln -sfn ~/dotfiles/claude/agents ~/.claude/agents
+ln -sfn ~/dotfiles/claude/statusline.sh ~/.claude/statusline.sh
 ```
 
 ## Debugging Neovim Startup
