@@ -16,6 +16,20 @@ Rules learned from mistakes the user corrected. Each is a check to apply at the 
 
 - **Delete only the paths you created, never a directory you merely `mkdir -p`'d.** `mkdir -p` is a no-op on an existing directory, so `rm -rf saved` after `mkdir -p saved` in a fresh ripe worktree deleted the tracked `saved/fig/diagram.png`. Remove your own output by its exact path, or check `git ls-files <dir>` first.
 
+## Measuring and comparing
+
+- **When comparing two code paths, construct both arms from one seeded initialisation and assert they agree where the flag is a no-op.** Anything random that is not under test will otherwise be read as the effect: a ProtoTree A/B over `log_probabilities` built the tree once per arm, so the leaves drew different random parameters, and the arms' soft logits and argmax "disagreed". Reseeding identically showed the real discrepancy was a clean factor of e on the path probabilities — a different and much more specific bug. A difference that is large, everywhere, and in no clear pattern is usually the harness, not the code.
+
+- **A harness that exits 0 has not proved it ran the thing you are measuring — check the work it did, not just its status.** Peak-memory dry runs of every ProtoPNet-family config returned a number and exit 0 while never entering the joint phase, because the harness forced `push_every: 1` and that trainer spends a push epoch *instead of* a training epoch. The measurements understated peak VRAM by 4.7x (1.5 GB against 7.0 GB). The tell was in the output all along: 13-20 s per config against 288 s for a classifier, and 3 epochs against 120. Before trusting a measurement, assert the cheap invariant that says the path ran — epoch count, wall time against a sibling, or the phase name in the log.
+
+- **A search's best-so-far is a function of its budget, so compare best-of-N against best-of-N, and never score the gap against a noise floor measured at a different N.** A 5-trial Bayes sweep was called 4.6-8.0 points worse than its control and "5-8x the noise floor"; the control had run 13-16 trials, and the floor invoked was the spread between two *finished* sweeps' best trials, i.e. the variance of best-of-many. Recomputed at matched budget the gap was 2.4-6.3 points against a best-of-5 replicate spread of 2.0 -- 1.2-2.2x, suggestive rather than conclusive. Before quoting a gap between two searches, get the trial count on both sides and truncate the mature one; if the losing trials were pruned off disk, the run tracker still has them.
+
+- **When two measurements of "the same quantity" disagree, suspect the instrument before the environment.** Recorded per-backbone VRAM peaks attributed to an A5000 read 7.4-8.6 GB for VGG where a local run measured 12.0 GB, which looked like a 24 GB card behaving differently from a 16 GB one. Measuring `max_memory_allocated`, `max_memory_reserved` and nvidia-smi's per-process figure in one process reproduced *both* numbers on one card: live tensors 7.41/8.04/8.66 GB against the allocator pool plus CUDA context at 12.8-13.3 GB. Neither number was wrong and no A5000 was involved. Name the instrument beside any memory figure you record.
+
+## Recording findings
+
+- **Before writing a causal explanation into a durable record — a `CLAUDE.md`, a results table, a commit message — run the one check that could refute it.** An explanation that confirms a risk you flagged earlier feels already-verified and is the most dangerous kind: a low sweep score was attributed to the undersized `--trialtime` predicted at launch, but counting epoch directories showed six of seven trials ran the full schedule, so the trunk was simply weak. State the measurement, or mark the explanation as untested.
+
 ## Git
 
 - **In a rebase, `--ours` is the branch being rebased onto (usually origin) and `--theirs` is the local commit being replayed**, the reverse of a merge. Conflict advice that said "take origin's version with `--theirs`" had it backwards.
