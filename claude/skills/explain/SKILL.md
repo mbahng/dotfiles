@@ -1,7 +1,7 @@
 ---
 name: explain
 description: >-
-  Explain things the way the user's notes do: in his notation, citing his notes at ~/mbahng-com for prerequisites. Use for a quick clarification of a concept, definition, theorem, proof, derivation, or hypothesis in math, physics, statistics/ML, CS, or another technical subject ("why does Vitali need a finite measure", "what is X", "what's the difference between X and Y", "intuition behind X"); for learning a new topic over an extended back-and-forth ("teach me X", "I want to learn X", "let's go through X from scratch"), or continuing such a session; and for what code does, how a subsystem fits together, what a diff changes, or why something was designed that way. Use it even when the user doesn't say "explain" and the question looks simple enough to answer directly: the skill decides terminal vs Markdown file, notation, and citations. Read-only: not for writing notes (use write-notes), locating a result in the notes (use search-notes), or reading a paper (use read-paper).
+  Explain things the way the user's notes do: in his notation, citing his notes at ~/mbahng-com for prerequisites. Use for a quick clarification of a concept, definition, theorem, proof, or derivation in math, physics, statistics/ML, CS, or another technical subject ("why does Vitali need a finite measure", "what is X", "X vs Y", "intuition behind X"); for learning a new topic over an extended back-and-forth ("teach me X", "I want to learn X", "from scratch"), or returning to one ("that paper again"); for reading a research paper (a PDF, an arXiv link, "summarize this paper", "is this paper relevant"); and for what code does, how a subsystem fits together, what a diff changes, or why it was designed that way. Use it even when the user doesn't say "explain" and the question looks simple enough to answer directly: the skill decides terminal vs Markdown file, notation, and citations. Read-only: not for writing notes (use write-notes) or locating a result in the notes (use search-notes).
 ---
 
 # Explain
@@ -32,9 +32,9 @@ Decide this right after the first grep for the topic, then also read that mode's
 | Mode | When | Read |
 |---|---|---|
 | **Clarify** | A question about one facet of a topic whose own box is already in the notes: a hypothesis, a proof step, a contrast, a definition he half-remembers ("why does Vitali need μ(X) < +∞?"). One answer, maybe a follow-up or two. | [references/clarify.md](references/clarify.md) |
-| **Study** | Learning a topic that isn't in the notes, expected to run over many follow-ups ("teach me the principle of least action"). Also continuing one: a `<topic>.explanation.md` with a study header exists for this topic in the working directory, or the user points at one. | [references/study.md](references/study.md) |
+| **Study** | Learning a topic that isn't in the notes, expected to run over many follow-ups ("teach me the principle of least action"). Also returning to one (he points at a `<topic>.explanation.md` with a study header, or refers back to a topic or paper he studied; study.md §4 finds the file), and any paper he shares or asks about (study.md §6). | [references/study.md](references/study.md) |
 
-The test is observable: grep for the topic's own box ([notes.md](~/.claude/skills/_shared/notes.md) §"Finding a box"). Found → clarify. Not found, or the user says "teach me", "learn", "from scratch" → study. Unsure → clarify, and switch to study when a follow-up shows he's building the topic from the ground up (study.md §5 says how to switch mid-file). Code mode has no study mode.
+The test is observable: grep for the topic's own box ([notes.md](~/.claude/skills/_shared/notes.md) §"Finding a box"). Found → clarify. Not found, the user says "teach me", "learn", "from scratch", or the source is a paper → study. Unsure → clarify, and switch to study when a follow-up shows he's building the topic from the ground up (study.md §5 says how to switch mid-file). Code mode has no study mode.
 
 ## 1. Choose where the answer goes
 

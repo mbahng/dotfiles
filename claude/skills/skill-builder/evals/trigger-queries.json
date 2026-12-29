@@ -20,7 +20,7 @@
  {
   "query": "Read arXiv 1312.6114 and tell me what's new in it relative to what I already know.",
   "expect": [
-   "read-paper"
+   "explain"
   ]
  },
  {
@@ -155,7 +155,7 @@
  {
   "query": "Summarize the Cardano games of chance paper in my Research folder and how it relates to my probability notes.",
   "expect": [
-   "read-paper"
+   "explain"
   ],
   "cwd": "~/mbahng-com"
  },
