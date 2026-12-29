@@ -1,7 +1,7 @@
 ---
 name: explain
 description: >-
-  Use when the user asks to explain, walk through, or build intuition for a mathematical concept, theorem, proof, derivation, statistical/ML method, algorithm, what a piece of code does, how a codebase subsystem fits together, what a change or diff does, or why something was designed the way it is, step by step. Triggers on "explain", "walk me through", "what does this code do", "how does this module/repo work", "why is it done this way", "why does this work", "derive", "how does X work", "intuition behind", even when the user doesn't say "explain". Read-only: not for writing new code or editing files the user wants changed.
+  Use when the user asks what something is, how or why it works, or to explain, walk through, or build intuition for: a concept, definition, theorem, principle, proof, or derivation in math, physics, statistics/ML, CS, or any other technical subject; an algorithm; what a piece of code does, how a codebase subsystem fits together, what a change or diff does, or why something was designed the way it is. Triggers on bare conceptual questions ("what is X", "what is the X principle in physics", "what does X mean", "what's the difference between X and Y") as well as "explain", "walk me through", "how does X work", "why does this work", "derive", "intuition behind", even when the user doesn't say "explain" and the question looks simple enough to answer directly: the skill decides terminal vs Markdown file, notation, and citations into his notes. Read-only: not for editing files or writing notes (use write-notes), finding where a result is in the notes (use search-notes), or reading a paper (use read-paper).
 ---
 
 # Explain

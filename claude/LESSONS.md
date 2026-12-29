@@ -11,3 +11,7 @@ Rules learned from mistakes the user corrected. Each is a check to apply at the 
 ## Git
 
 - **In a rebase, `--ours` is the branch being rebased onto (usually origin) and `--theirs` is the local commit being replayed**, the reverse of a merge. Conflict advice that said "take origin's version with `--theirs`" had it backwards.
+
+## Skills
+
+- **Invoke `explain` for any conceptual question in a technical subject, even a one-line "what is X".** I answered "what is the principle of least variation in physics?" inline, skipping explain's rules on output (a terminal reply of at most 2 sentences, with the derivation in an `.explanation.md` file).
