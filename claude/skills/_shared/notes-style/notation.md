@@ -146,7 +146,7 @@ Measured over the user's notes in `~/mbahng-com/` (Dec 2026) with grep counts; "
 | generated σ-algebra | `\sigma(\mathcal{S})`, `\sigma(X)`, `\sigma(X_s : s \leq t)`; trace `\Sigma_A \coloneqq \{S \cap A \colon S \in \Sigma\}` | |
 | products | `\Sigma_X \otimes \Sigma_Y`, `\bigotimes_i \Sigma_i`, `\mu \otimes \nu`, `\prod_i X_i`, projections `\pi_j` | `\mu \times \nu` |
 | measurable map | `f: (X, \Sigma_X) \to (Y, \Sigma_Y)` with `E \in \Sigma_Y \implies f^{-1}(E) \in \Sigma_X`; "Σ_X/Σ_Y-measurable" | |
-| integral | `\int_X f \, d\mu`, `\int_E f \, d\mu`; kernel style `P(x, dy)`, `\mu(dx)` | `\mathrm{d}` |
+| integral | `\int_X f \, d\mu`, `\int_E f \, d\mu`; kernel style `P(x, dy)`, `\mu(dx)`; no parentheses around a sum integrand, since `\,d\mu` closes it: `\int_E |f| + 1 \,d\mu` | `\mathrm{d}`; `\int_E (|f| + 1) \,d\mu` |
 | parts, simple functions | `f^+ \coloneqq \max\{0, f\}`, `f^- \coloneqq \max\{-f, 0\}`; simple `\phi = \sum_{i=1}^n a_i \chi_{A_i}` | |
 | a.e. | prose "a.e." after the math; `\text{ a.e.}` in displays; `$\mu$-a.e.` | |
 | abs. continuity, RN | `\mu \ll \nu`, `\mu \perp \nu`; `\nu(E) = \int_E f \, d\mu`, inline `d\nu / d\mu` | |
