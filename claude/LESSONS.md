@@ -32,6 +32,7 @@ Rules learned from mistakes the user corrected. Each is a check to apply at the 
 
 ## Git
 
+- **To drop one commit from the middle of a branch while moving it, keep the original upstream: `git rebase --onto <new> <old-base> <branch>` and skip that commit, never `--onto <new> <the-commit>`.** The second form replays only the commits *after* it, so `--onto main-next 2a3232d transformer` would have silently dropped the `gpt2` commit sitting below the logger fix. Check `git log <new>..<branch>` afterwards.
 - **In a rebase, `--ours` is the branch being rebased onto (usually origin) and `--theirs` is the local commit being replayed**, the reverse of a merge. Conflict advice that said "take origin's version with `--theirs`" had it backwards.
 
 ## Skills
