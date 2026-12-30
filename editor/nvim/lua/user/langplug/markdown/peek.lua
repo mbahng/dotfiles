@@ -13,10 +13,11 @@ return { "toppair/peek.nvim",
 
       update_on_change = true,
 
-      -- Each OS branch sets its own app, so the preview opens in a new window
-      -- on the current screen instead of as a tab in an existing browser
-      -- window: mac uses peek's webview, arch Brave with --new-window.
-      app = 'browser',          -- 'webview', 'browser', string or a table of strings
+      -- mac: open the preview in peek's own webview window on the current
+      -- screen. A new browser window is not possible here: peek launches the
+      -- browser with `open -a <app> <url> --args ...`, and macOS drops --args
+      -- when the app is already running, so --new-window is ignored.
+      app = 'webview',          -- 'webview', 'browser', string or a table of strings
                                 -- explained below
 
       filetype = { 'markdown' },-- list of filetypes to recognize as markdown
