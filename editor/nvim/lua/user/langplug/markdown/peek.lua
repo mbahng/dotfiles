@@ -13,6 +13,9 @@ return { "toppair/peek.nvim",
 
       update_on_change = true,
 
+      -- Each OS branch sets its own app, so the preview opens in a new window
+      -- on the current screen instead of as a tab in an existing browser
+      -- window: mac uses peek's webview, arch Brave with --new-window.
       app = 'browser',          -- 'webview', 'browser', string or a table of strings
                                 -- explained below
 
@@ -24,6 +27,18 @@ return { "toppair/peek.nvim",
       throttle_time = 'auto',   -- minimum amount of time in milliseconds
                                 -- that has to pass before starting new render
     })
+    -- Don't scroll the preview to follow the cursor. peek has no option for
+    -- this: every open (including auto_load's on BufEnter) calls app.init,
+    -- which redefines app.scroll, then scrolls on open and on every
+    -- CursorMoved/CursorMovedI. Stub app.scroll after each init instead.
+    -- The preview still scrolls with its own keys (j/k/u/d/g/G).
+    local app = require("peek.app")
+    local init = app.init
+    app.init = function(...)
+      init(...)
+      app.scroll = function() end
+    end
+
     vim.api.nvim_create_user_command("PeekOpen", require("peek").open, {})
     vim.api.nvim_create_user_command("PeekClose", require("peek").close, {})
 
