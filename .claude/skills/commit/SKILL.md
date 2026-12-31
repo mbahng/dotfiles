@@ -6,9 +6,9 @@ description: >-
 
 # Commit dotfiles changes across main and OS branches
 
-This repo keeps shared config on `main` and OS-specific config on long-lived branches (`arch`, `mac`, plus older ones like `ubuntu`, `windows`, `dcc`) that sit on top of `main`. This skill builds on the user's global commit skill at `claude/skills/commit/SKILL.md` in this repo (also `~/.claude/skills/commit/SKILL.md`). Read that first. Everything in it still applies: group by purpose, split files by hunk, write informative messages, never change file contents, get approval before committing, and verify at the end. This file adds where each commit goes and what happens to the other branches.
+This repo keeps shared config on `main` and OS-specific config on long-lived branches (`arch`, `mac`, plus older ones like `ubuntu`, `windows`, `dcc`) that sit on top of `main`. This skill builds on the user's global commit skill at `claude/skills/commit/SKILL.md` in this repo (also `~/.claude/skills/commit/SKILL.md`). Read that first. Everything in it still applies: group by purpose, split files by hunk, write informative messages, never change file contents, and verify at the end. This file adds where each commit goes and what happens to the other branches.
 
-**Push automatically.** Once the user approves the plan, commit, cherry-pick, rebase, and push without asking again. The global skill also pushes on approval; here the plan approval covers the force-pushes of rebased branches too.
+**Push automatically, with no approval step.** Show the plan, then commit, cherry-pick, rebase, and push without waiting. Invoking `/commit` covers the force-pushes of rebased branches too.
 
 ## 1. Preflight
 
@@ -49,7 +49,7 @@ This overrides the global skill's purpose-based grouping, **for OS-branch commit
 
 In the plan, show OS-branch changes as "fold into `<sha> <subject>`" or "new program commit", and give the full updated message for each.
 
-## 3. Plan and approval
+## 3. Plan
 
 Show the global skill's plan (full messages, files, hunks, files left out), split into sections:
 
@@ -59,7 +59,7 @@ Show the global skill's plan (full messages, files, hunks, files left out), spli
 4. **Pushes:** `main` (fast-forward) and a `--force-with-lease` push for the OS branch and every other branch that rebases cleanly.
 5. **Starting shas** for recovery.
 
-Stop and wait for approval. Don't stage, commit, cherry-pick, rebase, or push anything before the user approves. After approval, run every step through the push without stopping again, unless something below says to stop.
+Don't wait for approval: run every step through the push right after showing the plan, unless something below says to stop.
 
 ## 4. Execute
 

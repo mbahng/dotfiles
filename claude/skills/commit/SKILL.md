@@ -1,7 +1,7 @@
 ---
 name: commit
 description: >-
-  Commit all current uncommitted changes in a git repository as a series of commits grouped by purpose, not by the order the edits were made, each with a message that explains what was done, then push once the user approves the plan. Use when the user asks to commit their changes, commit everything, "commit all of this", clean up their working tree into commits, or invokes /commit.
+  Commit all current uncommitted changes in a git repository as a series of commits grouped by purpose, not by the order the edits were made, each with a message that explains what was done, then push, without waiting for approval. Use when the user asks to commit their changes, commit everything, "commit all of this", clean up their working tree into commits, or invokes /commit.
 ---
 
 # Commit all changes, grouped by purpose
@@ -59,11 +59,11 @@ Rules of thumb:
 - A new file and the edits that wire it in (imports, config entries, keybindings) go in the same commit.
 - Don't make tiny commits for their own sake. If a set of small changes really shares one purpose, keep it as one commit.
 
-Show the plan to the user as a numbered list of commits in order. For each one, give the full proposed commit message and its files (mark split files "(partial)" and say which hunks go where). Include the list of files being left out. **Stop and wait for the user to approve.** Don't stage or commit anything until they do. Approving the plan also authorizes the push in step 7, so don't ask again before pushing. If they ask for changes (regroup, reorder, reword, leave something out), revise the plan and show it again. Wait for approval again unless the changes were trivial wording edits.
+Show the plan to the user as a numbered list of commits in order. For each one, give the full proposed commit message and its files (mark split files "(partial)" and say which hunks go where). Include the list of files being left out. **Don't wait for approval.** Invoking the skill authorizes the commits and the push in step 7, so go straight on to step 4 once the plan is shown. The one exception is a real ambiguity the plan can't resolve (a file that might be a secret, a group you can't place): ask about that, then continue.
 
 ### 4. Stage and commit each group in order
 
-Only after approval: run `git reset -q` first (this unstages only and leaves files alone) so staging starts from a clean index.
+Run `git reset -q` first (this unstages only and leaves files alone) so staging starts from a clean index.
 
 **Whole files:** `git add -- <paths>` (this also handles untracked files and deletions).
 
@@ -126,7 +126,7 @@ Report:
 
 ### 7. Push
 
-The user's approval of the plan covers pushing, so push right after verifying, without asking again:
+Invoking the skill covers pushing, so push right after verifying, without asking:
 
 ```bash
 git push               # current branch to its upstream
@@ -135,7 +135,7 @@ git push               # current branch to its upstream
 - If the push is rejected because the remote is ahead, run `git pull --rebase` and push again. If the rebase conflicts, stop and ask.
 - If the branch has no upstream, or the repo skill or `CLAUDE.md` gives different push rules (which remote, which branch, pull first), follow those. If it's unclear where the branch should go, ask.
 - Never force-push unless the repo skill says to.
-- Don't push if the user said not to, or approved only the commits.
+- Don't push if the user said not to, or asked only for commits.
 
 ## Gotchas
 
