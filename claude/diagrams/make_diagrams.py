@@ -6,7 +6,7 @@
 
 Usage: uv run claude/diagrams/make_diagrams.py [name ...] [--out DIR]
   names: explain, write-notes, audit-notes, search-notes, debug, commit, remote,
-         learn-from-correction, skill-builder, init-session, proof-checker,
+         learn-from-correction, skill-builder, init, proof-checker,
          prerequisite-mapper, code-verifier, implement, improve, clean-notes,
          fresh-build, check-sweep-spec, launch-sweep, watch-sweeps,
          clean-runs, dry-run (default: all)
@@ -281,7 +281,7 @@ def skill_builder():
   d.node('sc', 2.3, 7.0, '1. Scope and location', 'is it a skill at all?\nglobal or one repo?', w=3.4, h=1.15)
   d.node('ga', 7, 7.0, '2. Gather real material', 'this conversation, the repo,\nprobe every fact it asserts', w=3.6, h=1.15)
   d.node('wr', 11.7, 7.0, '3–4. Write', 'description first, body,\nGotchas, scripts if needed', w=3.3, h=1.15)
-  d.node('rg', 2.3, 4.9, '7. Register', 'init-session\'s list or the\nrepo\'s CLAUDE.md', w=3.3, h=1.15)
+  d.node('rg', 2.3, 4.9, '7. Register', 'dotfiles CLAUDE.md or the\nrepo\'s CLAUDE.md', w=3.3, h=1.15)
   d.node('tt', 7, 4.9, '6. trigger_test.py', '10–20 real queries: did the\nright skill load?', 'script', w=3.5, h=1.15)
   d.node('va', 11.7, 4.9, '5. validate_skill.py', 'spec, links, length,\nGotchas; rerun until clean', 'script', w=3.3, h=1.15)
   d.node('cp', 7, 2.8, 'fresh claude -p sessions', 'one per query, real installed\nskills, no file writes', 'agent', w=3.7, h=1.15)
@@ -296,23 +296,23 @@ def skill_builder():
 
 
 def init_session():
-  d = Diagram('init-session', 'load the dotfiles repo\'s structure into the main session before the first edit there')
-  d.node('tr', 2.6, 8.9, 'first edit in ~/dotfiles', 'or "get me up to speed"', w=3.4)
-  d.node('sk', 8.6, 8.9, 'init-session  (SKILL.md)', 'global skill', 'skill', w=3.6)
-  d.node('b', 2.0, 6.9, 'Branches', 'main + mac / arch,\none commit per program', w=2.9, h=1.15)
-  d.node('l', 5.4, 6.9, 'Layout', 'where each program\'s\nconfig lives', w=2.9, h=1.15)
-  d.node('c', 8.8, 6.9, 'claude/', 'what\'s linked into\n~/.claude, and how', w=2.9, h=1.15)
-  d.node('g', 12.2, 6.9, 'Gotchas', 'absolute @ imports,\nBSD sed, public repo', w=2.9, h=1.15)
-  d.node('ms', 7, 4.8, 'the main session, oriented', 'edits config at its source\nin ~/dotfiles, not deployed copies', w=4.0, h=1.15)
-  d.node('cm', 3.5, 2.7, 'dotfiles commit skill', 'routes each change to main\nor the OS branch', 'other', w=3.6, h=1.15)
-  d.node('rm', 10.5, 2.7, 'remote skill', 'config on arch: edit its\n~/dotfiles (arch branch)', 'other', w=3.6, h=1.15)
+  d = Diagram('init', 'load the current repo\'s structure into the main session before the first edit there')
+  d.node('tr', 2.6, 8.9, 'first edit in a repo', 'or "get me up to speed"', w=3.4)
+  d.node('sk', 8.6, 8.9, 'init  (SKILL.md)', 'global skill', 'skill', w=3.6)
+  d.node('b', 2.0, 6.9, 'Guidance', 'CLAUDE.md files, README,\nrepo\'s own skills', w=2.9, h=1.15)
+  d.node('l', 5.4, 6.9, 'Git state', 'branch, status,\nrecent commits', w=2.9, h=1.15)
+  d.node('c', 8.8, 6.9, 'Layout', 'directories, manifest,\nentrypoints, generated dirs', w=2.9, h=1.15)
+  d.node('g', 12.2, 6.9, 'Build and checks', 'install, run, test,\nwhich are safe to run', w=2.9, h=1.15)
+  d.node('ms', 7, 4.8, 'the main session, oriented', 'short overview, gotchas,\nand what was not verified', w=4.0, h=1.15)
+  d.node('cm', 3.5, 2.7, 'repo\'s commit skill', 'if the repo has one,\nuse it instead of improvising', 'other', w=3.6, h=1.15)
+  d.node('rm', 10.5, 2.7, 'implement / debug / improve', 'the edit itself, now\nshaped to the repo', 'other', w=3.6, h=1.15)
   d.edge('tr', 'sk', sa='r', sb='l')
   for k, x in [('b', 2.0), ('l', 5.4), ('c', 8.8), ('g', 12.2)]:
     d.edge('sk', k, sa=(8.6 + (x - 7.1) * 0.25, 8.47), sb='t')
     d.edge(k, 'ms', sa='b', sb=(7 + (x - 7.1) * 0.3, 5.38))
-  d.edge('ms', 'cm', '/commit', kind='hand', sa=(5.6, 4.22), sb='t', lx=-0.4)
-  d.edge('ms', 'rm', 'on arch', kind='hand', sa=(8.4, 4.22), sb='t', lx=0.4)
-  d.save('init-session')
+  d.edge('ms', 'cm', 'to commit', kind='hand', sa=(5.6, 4.22), sb='t', lx=-0.4)
+  d.edge('ms', 'rm', 'to edit', kind='hand', sa=(8.4, 4.22), sb='t', lx=0.4)
+  d.save('init')
 
 
 def proof_checker():
@@ -548,7 +548,7 @@ def dry_run():
   d.save('dry-run')
 
 
-ALL = {'explain': explain, 'write-notes': write_notes, 'audit-notes': audit_notes, 'search-notes': search_notes, 'debug': debug, 'commit': commit, 'remote': remote, 'learn-from-correction': learn_from_correction, 'skill-builder': skill_builder, 'init-session': init_session, 'proof-checker': proof_checker, 'prerequisite-mapper': prerequisite_mapper, 'code-verifier': code_verifier, 'implement': implement, 'improve': improve, 'clean-notes': clean_notes, 'fresh-build': fresh_build, 'check-sweep-spec': check_sweep_spec, 'launch-sweep': launch_sweep, 'watch-sweeps': watch_sweeps, 'clean-runs': clean_runs, 'dry-run': dry_run}
+ALL = {'explain': explain, 'write-notes': write_notes, 'audit-notes': audit_notes, 'search-notes': search_notes, 'debug': debug, 'commit': commit, 'remote': remote, 'learn-from-correction': learn_from_correction, 'skill-builder': skill_builder, 'init': init_session, 'proof-checker': proof_checker, 'prerequisite-mapper': prerequisite_mapper, 'code-verifier': code_verifier, 'implement': implement, 'improve': improve, 'clean-notes': clean_notes, 'fresh-build': fresh_build, 'check-sweep-spec': check_sweep_spec, 'launch-sweep': launch_sweep, 'watch-sweeps': watch_sweeps, 'clean-runs': clean_runs, 'dry-run': dry_run}
 OUT_OVERRIDE = None
 if __name__ == '__main__':
   args = sys.argv[1:]

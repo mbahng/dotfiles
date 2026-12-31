@@ -71,5 +71,5 @@ Diagnose once, report, and stop; don't retry in a loop.
 - **`arch` has no `rsync` and no `hostname`** (use `uname -n`); **`dcc-cs` has no `uv`** on the login PATH.
 - **Remote commands are real.** Ask before anything destructive or hard to undo: `rm`, overwriting files, `rsync --delete`, killing processes, `scancel`, `git push`/`reset` in a remote repo, package installs or system changes (`pacman`, `sudo`).
 - **The cluster is shared.** Don't hog login nodes, don't submit large job arrays or long GPU requests without confirming, and clean up scratch files you created.
-- **Config on `arch` lives in its `~/dotfiles` (branch `arch`).** Fix it at the source there, following `init-session`, not in the deployed file. Shared config belongs on `main`; mention that it then needs committing (`/commit` from either machine) so both machines get it.
+- **Config on `arch` lives in its `~/dotfiles` (branch `arch`).** Fix it at the source there, following that repo's `CLAUDE.md`, not in the deployed file. Shared config belongs on `main`; mention that it then needs committing (`/commit` from either machine) so both machines get it.
 - **Don't print secrets** from remote machines (tokens in env vars, `~/.ssh`, credential files), and don't copy them to the Mac.

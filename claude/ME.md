@@ -27,7 +27,7 @@ I learn a subject at three levels: (1) self-study before taking a class, (2) the
 - **LaTeX:** built with `latexmk` using LuaLaTeX (the notes share `~/mbahng-com/latexmkrc.common`).
 - **Python environments:** `uv`. I used conda before, so older projects may still have conda environment files, but default to `uv` (`uv run`, `uv add`, `uv venv`) for anything new.
 - **Machines:** macOS and Arch Linux, sharing one dotfiles repo with a branch per OS.
-- **Config lives in `~/dotfiles`.** When fixing a bug or changing behavior in my editor or any other software I use (Neovim, zsh, tmux, kitty, lazygit, yabai/skhd, qtile, Claude Code, …), the fix probably belongs in its config in `~/dotfiles`. Find the source there (resolve the symlink from the program's config path) and edit it, rather than patching the deployed file or working around it. Use the `init-session` skill to orient in that repo, and `/commit` routes the change to `main` or the OS branch.
+- **Config lives in `~/dotfiles`.** When fixing a bug or changing behavior in my editor or any other software I use (Neovim, zsh, tmux, kitty, lazygit, yabai/skhd, qtile, Claude Code, …), the fix probably belongs in its config in `~/dotfiles`. Find the source there (resolve the symlink from the program's config path) and edit it, rather than patching the deployed file or working around it. Read `~/dotfiles/CLAUDE.md` to orient in that repo (the `init` skill does this for any repo), and `/commit` routes the change to `main` or the OS branch.
 
 ## How to work with me
 

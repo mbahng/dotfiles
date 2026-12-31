@@ -169,7 +169,7 @@
  {
   "query": "I just opened this repo, get me up to speed on how it's organized before I change my tmux config",
   "expect": [
-   "init-session"
+   "init"
   ],
   "cwd": "~/dotfiles"
  },

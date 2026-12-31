@@ -34,14 +34,14 @@ In `~/dotfiles/claude/` (skills in `skills/`, agents in `agents/`), available in
 
 ### Initializing
 
-#### `init-session` *(skill)*
+#### `init` *(skill)*
 
-1. *Procedure.* Orients the session in `~/dotfiles` before an edit: what the repo is, the branch model, the layout of each branch, and the conventions and gotchas to follow.
-2. *Repository details.* Shared config is on `main`, and the long-lived `mac` and `arch` branches sit on top of it with one commit per program; the current branch should match `uname -s`. It maps `claude/` to its `~/.claude` symlinks and flags traps such as `@` imports in `claude/CLAUDE.md` having to be absolute and `/config` replacing the `settings.json` symlink with a plain file.
+1. *Procedure.* Orients the session in whatever repository it is in before an edit: reads the repo's `CLAUDE.md` files and README, checks that the repo has the standard `.claude/` scaffold (`skills/`, `agents/`, `README.md` with diagrams, `LESSONS.md` imported by the root `CLAUDE.md`, `docs/`) and creates what is missing in repos I own, reports drift between that README and the disk and fixes `.gitignore` for `.claude/settings.local.json`, checks the git state, branch model and work in flight (worktrees, stashes, running builds or jobs), maps the layout and entrypoints, finds the build, run and test commands, lists the repo's own skills, and reports a short overview.
+2. *Repository details.* None are built in; they come from the repo. `~/dotfiles` keeps its own overview in `~/dotfiles/CLAUDE.md` (branch model, layout, the `claude/` symlinks, gotchas such as absolute `@` imports and `/config` replacing the `settings.json` symlink), which the skill reads like any other repo's.
 3. *Why a skill.* Its whole job is to load the repo's structure into the main session, which is the session about to make the edit.
 4. *Why not an agent.* An agent would be oriented in its own context, while the session doing the edit stays unoriented.
 
-<p align="center"><img src="diagrams/init-session.png" width="546" alt="init-session delegation diagram"></p>
+<p align="center"><img src="diagrams/init.png" width="546" alt="init delegation diagram"></p>
 
 ### Explaining Concepts
 
@@ -135,7 +135,7 @@ In `~/dotfiles/claude/` (skills in `skills/`, agents in `agents/`), available in
 #### `skill-builder` *(skill)*
 
 1. *Procedure.* Creates, revises, or audits a skill: decides whether it should be a skill and where it lives, gathers real material, writes the description and body, validates it, trigger-tests it, and registers it.
-2. *Repository details.* Global skills go in `~/dotfiles/claude/skills/`, project skills in `<repo>/.claude/skills/`, and shared references in `_shared/`. `scripts/validate_skill.py` checks the spec and links, `scripts/trigger_test.py` runs queries through `claude -p` with persistence off and file-writing tools denied, and new global skills are added to `init-session`'s list.
+2. *Repository details.* Global skills go in `~/dotfiles/claude/skills/`, project skills in `<repo>/.claude/skills/`, and shared references in `_shared/`. `scripts/validate_skill.py` checks the spec and links, `scripts/trigger_test.py` runs queries through `claude -p` with persistence off and file-writing tools denied, and new global skills are added to the skills row of `~/dotfiles/CLAUDE.md`.
 3. *Why a skill.* A skill is built from this conversation's corrections and the workflow that worked.
 4. *Why not an agent.* An agent with fresh context would have neither. Its trigger tests already run as separate `claude -p` processes, which gives independence where it matters.
 

@@ -20,7 +20,7 @@ Progress:
 ## 1. Scope and location
 
 - **Is it a skill?** A skill is a reusable procedure Claude would get wrong or do inconsistently without it. A one-off preference or fact belongs in `ME.md`, `LESSONS.md`, a repo's `CLAUDE.md`, or memory instead. If an existing skill nearly covers it, extend that skill rather than adding a competitor: overlapping skills compete for the same prompts.
-- **Scope it like a function:** one coherent unit of work that composes with the others (see the skill list in `init-session`). Too narrow and several skills load for one task; too broad and it triggers imprecisely.
+- **Scope it like a function:** one coherent unit of work that composes with the others (see the skill list in `~/dotfiles/CLAUDE.md`). Too narrow and several skills load for one task; too broad and it triggers imprecisely.
 - **Where it lives:**
 
   | Used in | Location | Committed via |
@@ -78,7 +78,7 @@ It runs each query through `claude -p` with the real installed skills (from the 
 
 ## 7. Register and commit
 
-- Add the skill to `init-session`'s skill list (global skills), or to the repo's `CLAUDE.md` skills section (project skills).
+- Add the skill to the `claude/` skills row of `~/dotfiles/CLAUDE.md` (global skills), or to the repo's `CLAUDE.md` skills section (project skills).
 - If another skill or `CLAUDE.md` should point to it, add that pointer.
 - Report: the skill's location, what it does, validation result, trigger results. Commit only when asked.
 
