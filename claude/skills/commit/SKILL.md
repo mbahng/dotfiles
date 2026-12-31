@@ -10,6 +10,7 @@ Turn every uncommitted change in the repository (staged, unstaged, and untracked
 
 ## Principles
 
+- **Only the current repo.** Commit and push in the repository that contains the working directory (`git rev-parse --show-toplevel`), and nowhere else. Never `cd` into, commit in, or push another repository, even if this session edited files there or the user's changes mention one; submodules are left alone too. If changes elsewhere look like they need committing, say so at the end and let the user run `/commit` from that repo.
 - **One purpose per commit.** A commit is one logical change: a feature, a fix, a refactor, a config tweak, a docs update. Changes that serve the same purpose go together even when they are spread across many files.
 - **Split files when needed.** One file can hold changes for different purposes. Split it by hunk and put each hunk in the commit it belongs to. A file is not one unit.
 - **Not chronological.** The order the user made the edits doesn't matter. Order the commits so each one makes sense on its own: put foundations first (a helper, a dependency, a renamed function) and the changes that use them after.
