@@ -32,7 +32,7 @@ Every repo of Muchang's keeps its Claude-specific material in one place, `<repo>
 | `.claude/agents/` | The repo's own subagent definitions. |
 | `.claude/README.md` | Documentation of the skills and agents: what each does, why it is a skill or an agent, and its delegation diagram from `.claude/diagrams/`. Also the index of `.claude/docs/`. |
 | `.claude/diagrams/` | The diagrams the README embeds, with the script that draws them. |
-| `.claude/LESSONS.md` | Rules learned from corrections that apply to this repo only, kept by `learn-from-correction`. Global habits stay in `~/dotfiles/claude/LESSONS.md`. |
+| `.claude/LESSONS.md` | Everything the repo's sessions must watch out for, which applies to this repo only: traps and gotchas found while orienting (generated files, public repo, files other processes write), and rules learned from corrections (kept by `learn-from-correction`). Global habits stay in `~/dotfiles/claude/LESSONS.md`. |
 | `.claude/docs/` | Detailed write-ups too long for `CLAUDE.md`: how a subsystem was implemented and why, findings, design decisions. Not loaded automatically; `.claude/README.md` lists each file with a one-line summary so it can be found and kept current. |
 
 Check which of these exist (`ls -a .claude`) and the repo's root `CLAUDE.md` for the two links. Then:
@@ -76,7 +76,7 @@ From the manifest, README and CI config (`.github/workflows/`): the install, bui
 
 ## 7. Write the root `CLAUDE.md` pointers
 
-In a repo Muchang owns (ask first in a shared one), make the root `CLAUDE.md` the map of where everything is. If the repo has none, create it; if it has one, add only what is missing and leave existing text alone. Keep it short, since it loads in every session, and point to detail instead of copying it. Rules learned from mistakes don't go here; they belong in `.claude/LESSONS.md`:
+In a repo Muchang owns (ask first in a shared one), make the root `CLAUDE.md` the map of where everything is. If the repo has none, create it; if it has one, add only what is missing and leave existing text alone. Keep it short, since it loads in every session, and point to detail instead of copying it. Traps, gotchas and rules learned from mistakes don't go here; they belong in `.claude/LESSONS.md`, so if an existing `CLAUDE.md` has a Traps or Gotchas section, move it there (text unchanged, under a `## Traps` heading) and leave only the import:
 
 - **What the repo is:** one or two sentences.
 - **Layout:** the few directories that matter, one line each (from step 5), marking generated or untracked ones and anything that constrains edits (public repo, symlinked config).
@@ -94,7 +94,7 @@ Give Muchang a short overview, not a transcript of what you read:
 - Work in flight (worktrees, stashes, running builds or jobs) and where it overlaps with the task.
 - Drift between `.claude/README.md` and the disk, and any `.gitignore` fix made or needed.
 - The repo's own skills and conventions that apply, and any `.claude/` scaffold or `CLAUDE.md` content you created or found missing.
-- Gotchas you found: generated files, public repo, symlinked config, files other processes write.
+- Gotchas you found: generated files, public repo, symlinked config, files other processes write. Record the durable ones in `.claude/LESSONS.md` under `## Traps`, not in `CLAUDE.md`.
 
 End by saying what you have not verified. Skip anything the task doesn't need.
 
