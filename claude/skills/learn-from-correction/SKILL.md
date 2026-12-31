@@ -63,13 +63,14 @@ Pick the most specific place that will be loaded when the same situation comes u
 | An invariant the code could enforce (a coupled config field, a wrong key, a sign convention a test can pin) | An assertion, a clear error, or a check script, so the mistake can't recur silently. That's a code change beyond the correction, so propose it; if the user agrees, the check is the lesson and no note is needed. |
 | A procedure a project skill covers (launching, staging, cleanup, …) | That skill's `Gotchas` section, in `<repo>/.claude/skills/<skill>/SKILL.md`. Skills load only when their task comes up, so this is where most of a large repo's gotchas belong. |
 | Local to one part of the codebase | A nested `CLAUDE.md` in that subdirectory (e.g. `src/model/CLAUDE.md`), which loads only when Claude works there. Create it if needed. |
+| A rule about how to work in this repo that isn't a fact about its code and doesn't belong to one skill (a measuring habit, a workflow trap, a check to run before a kind of edit) | `<repo>/.claude/LESSONS.md`, under the matching heading, in the same format as the global file. The root `CLAUDE.md` imports it with `@.claude/LESSONS.md` (`init` sets that up); if the file is missing, create it and add the import. Repo-specific rules never go in `~/dotfiles/claude/LESSONS.md`. |
 | Something every session in the repo needs (environment, cardinal rules) | The repo's root `CLAUDE.md`, under the matching heading. Keep it lean: it costs context in every session. |
-| A finding or result, not a rule (an experiment's outcome, a corrected conclusion) | Not a lesson. Put it in the repo's docs (e.g. `docs/findings.md`) with at most a one-line pointer from `CLAUDE.md`. |
+| A finding or result, not a rule (an experiment's outcome, a corrected conclusion) | Not a lesson. Put it in the repo's docs (e.g. `.claude/docs/findings.md`, listed in `.claude/README.md`) with at most a one-line pointer from `CLAUDE.md`. |
 | Personal, machine-specific, or provisional | Auto-memory, as a `feedback` memory, saved from the session whose working directory is the repo root (not a subdirectory). |
 
 Write committed files directly only in repos the user owns (his own remote, and he's the only or main committer, e.g. `ripe`, `mbahng-com`, `dotfiles`; check `git shortlog -sn` if unsure). In a shared repo, propose the edit and ask first; if he declines, fall back to auto-memory.
 
-Before writing, read the target and check for an existing rule that already covers this. Merge into it rather than adding a near-duplicate. Keep `LESSONS.md` short: if it grows past ~50 rules, propose moving clusters of rules into the skill they belong to.
+Before writing, read the target and check for an existing rule that already covers this. Merge into it rather than adding a near-duplicate. Keep each `LESSONS.md` short: if it grows past ~50 rules, propose moving clusters of rules into the skill they belong to.
 
 ## 6. Report in one line
 

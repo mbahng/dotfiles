@@ -97,7 +97,7 @@ In `~/dotfiles/claude/` (skills in `skills/`, agents in `agents/`), available in
 #### `learn-from-correction` *(skill)*
 
 1. *Procedure.* After I correct a mistake: confirms I'm right, fixes the instance and the same mistake elsewhere, finds the root cause, and, if it could recur, writes a lesson as a checkable rule in the most specific place that will be read, reported in one line.
-2. *Repository details.* General habits go to `~/dotfiles/claude/LESSONS.md`, facts about me to `ME.md`, skill-specific ones to that skill's Gotchas, and repo facts into the repo itself rather than auto-memory. A lesson about committing dotfiles goes in the repo-level `~/dotfiles/.claude/skills/commit/`, and nothing is committed.
+2. *Repository details.* General habits go to `~/dotfiles/claude/LESSONS.md`, repo-specific rules to that repo's `.claude/LESSONS.md`, facts about me to `ME.md`, skill-specific ones to that skill's Gotchas, and repo facts into the repo itself rather than auto-memory. A lesson about committing dotfiles goes in the repo-level `~/dotfiles/.claude/skills/commit/`, and nothing is committed.
 3. *Why a skill.* The correction and what led to it exist only in this conversation.
 4. *Why not an agent.* An agent with fresh context would never see them.
 
